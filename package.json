@@ -12,7 +12,8 @@
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write \"src/**/*.{js,jsx,css,md,mdx}\"",
-    "format:check": "prettier --check \"src/**/*.{js,jsx,css,md,mdx}\""
+    "format:check": "prettier --check \"src/**/*.{js,jsx,css,md,mdx}\"",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",

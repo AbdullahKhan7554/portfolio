@@ -2121,6 +2121,217 @@ export const posts = [
       },
     ],
   },
+  {
+    slug: 'ai-automation-services-pakistan',
+    related: [
+      'what-is-ai-automation-small-business-examples',
+      'n8n-vs-make-vs-zapier',
+      'do-you-need-an-ai-chatbot',
+    ],
+    title: 'AI Automation Services in Pakistan: What You Can Automate',
+    excerpt:
+      'AI automation services in Pakistan explained: the six tasks businesses automate first, the tools behind them and how a project runs. See what you can automate.',
+    category: 'AI Automation',
+    date: '2026-11-30',
+    readingTime: '8 min read',
+    service: 'ai-automation',
+    content: [
+      {
+        type: 'p',
+        text: 'If you run a business in Pakistan and your team spends hours every day replying to the same WhatsApp questions, chasing leads and copying orders into spreadsheets, AI automation services in Pakistan are built for exactly that. This guide explains what an automation project actually includes, which tasks to automate first, what drives the cost, and how to choose who builds it.',
+      },
+      { type: 'h2', text: 'What AI automation services in Pakistan actually include' },
+      {
+        type: 'p',
+        text: 'AI automation services in Pakistan cover three things: mapping a repetitive task your team does by hand, building a system that does it automatically using workflow tools and AI models, and connecting that system to the tools you already use, such as WhatsApp, Google Sheets and your CRM. You get the time back; the work still gets done.',
+      },
+      {
+        type: 'p',
+        text: 'Not every step needs AI. Moving a form submission into a spreadsheet is plain workflow automation. AI comes in where the input is messy: a customer message written in Roman Urdu, a photo of an invoice, a voice note asking about delivery. A good automation uses AI only for those parts and simple rules for everything else, because rules are cheaper, faster and easier to check.',
+      },
+      { type: 'h2', text: 'Six tasks Pakistani businesses automate first' },
+      {
+        type: 'p',
+        text: 'These are the tasks that come up most often when businesses here ask about automation. Each one happens many times a week, follows a clear pattern, and costs real staff hours when done by hand. The examples are typical scenarios, not specific client results.',
+      },
+      { type: 'h3', text: '1. WhatsApp enquiry replies' },
+      {
+        type: 'p',
+        text: 'Most customers in Pakistan start on WhatsApp. An automated assistant answers the common questions, such as prices you already publish, timings, location and delivery areas, and hands anything else to a person with the full chat attached. For example, a Lahore furniture store can answer "is this sofa available in grey?" at midnight instead of the next morning.',
+      },
+      { type: 'h3', text: '2. Lead follow-ups' },
+      {
+        type: 'p',
+        text: 'Enquiries from Facebook ads, your website and WhatsApp land in one list, get tagged by what the person wants, and receive a follow-up message on a schedule. A real estate agent, for example, no longer loses leads simply because nobody replied for two days.',
+      },
+      { type: 'h3', text: '3. Order and COD confirmations' },
+      {
+        type: 'p',
+        text: 'For cash-on-delivery businesses, fake and impulse orders are expensive because every returned parcel costs courier charges both ways. An automation sends each new order a WhatsApp confirmation request and only passes confirmed orders to dispatch. An online clothing brand can stop booking parcels for customers who never answer the phone.',
+      },
+      { type: 'h3', text: '4. Invoices and payment reminders' },
+      {
+        type: 'p',
+        text: 'Invoices are generated from the order or job record and sent automatically, and unpaid ones get polite reminders on fixed days. A B2B supplier, for example, stops relying on someone remembering which customers are thirty days overdue.',
+      },
+      { type: 'h3', text: '5. Appointment booking and reminders' },
+      {
+        type: 'p',
+        text: 'Customers book a slot through a link or a WhatsApp conversation, the booking lands in your calendar, and a reminder goes out the day before. A dental clinic or salon can cut the time reception spends on the phone confirming tomorrow’s appointments.',
+      },
+      { type: 'h3', text: '6. Daily and weekly reporting' },
+      {
+        type: 'p',
+        text: 'Sales, orders, leads and ad spend are pulled from their separate tools into one summary and sent to the owner each morning. A restaurant owner with two branches, for example, sees yesterday’s numbers on WhatsApp at 9am without asking anyone to compile them.',
+      },
+      {
+        type: 'p-link',
+        before: 'For more worked examples, including what each one takes to set up, read our guide to ',
+        href: '/blog/what-is-ai-automation-small-business-examples',
+        anchor: 'AI automation examples for small businesses',
+        after: '.',
+      },
+      { type: 'h2', text: 'The tools we use, and why' },
+      {
+        type: 'p',
+        text: 'There is no single AI automation product. Each project combines a few tools, chosen for the job:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'n8n: a workflow platform that can be self-hosted, so data stays on a server you control and costs do not climb with every task run. Good for high volume and sensitive data.',
+          'Make: a visual workflow builder that handles branching logic well and is easy for a client’s team to read later.',
+          'Zapier: the widest range of ready-made app connections and the quickest setup for simple, low-volume links between two tools.',
+          'WhatsApp Business API: the official way to send and receive WhatsApp messages from software, needed for any automated WhatsApp replies or confirmations.',
+          'OpenAI and Claude APIs: the AI models that read messages, understand what the customer wants, extract details from documents and draft replies.',
+          'Google Sheets: still the place many Pakistani businesses keep orders and leads, so automations often read from and write to it rather than replacing it.',
+        ],
+      },
+      {
+        type: 'p-link',
+        before: 'Choosing between the three workflow platforms is the decision that matters most. Our ',
+        href: '/blog/n8n-vs-make-vs-zapier',
+        anchor: 'n8n vs Make vs Zapier comparison',
+        after: ' sets out how each one charges and where each one breaks.',
+      },
+      {
+        type: 'p-link',
+        before: 'WhatsApp automation must follow Meta’s rules on message templates and customer opt-in. These are set out in the official ',
+        href: 'https://developers.facebook.com/docs/whatsapp/',
+        anchor: 'WhatsApp Business Platform documentation',
+        after: ', and any provider you hire should know them.',
+      },
+      // TODO(pricing): no approved PKR ranges for AI automation exist in this
+      // repo (`policy.quotePricesAllowed` is false). If real build and running
+      // cost ranges are signed off, add them to this section. Do not estimate.
+      { type: 'h2', text: 'What AI automation costs in Pakistan' },
+      {
+        type: 'p',
+        text: 'The cost of an automation project has two parts: the one-time build, and the monthly running cost. They are driven by different things, so it helps to ask about them separately.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Build cost depends on how many steps the workflow has, how many tools it connects, whether it needs AI or only rules, and how many exceptions have to be handled safely.',
+          'Running cost is the subscriptions for the workflow platform, the AI model and the WhatsApp Business API. Most of these bill in US dollars, so the rupee cost moves with the exchange rate.',
+          'Self-hosting n8n replaces per-task fees with a server bill, which usually works out cheaper at high volume but needs someone to maintain it.',
+          'Starting with one workflow keeps the first build small and lets you see the time it saves before committing to more.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'A trustworthy provider of AI automation services in Pakistan will scope the workflow first and then give you a fixed written quote for the build, plus an estimate of the monthly running cost in your own accounts. Be careful of any quote that gives a price before anyone has looked at how the task is done today.',
+      },
+      { type: 'h2', text: 'How an AI automation project works, step by step' },
+      {
+        type: 'ul',
+        items: [
+          'Audit. We look at where your team’s hours go and list the tasks that repeat most often.',
+          'Map the workflow. For the chosen task, every step is written down, including the exceptions, such as what happens when a customer replies in a voice note or an order has the wrong address.',
+          'Build. The automation is built and connected to your tools, with credentials stored in your accounts, not ours.',
+          'Test. It runs against real past messages and orders, including awkward ones, and a person approves anything risky until it has proven itself.',
+          'Handover. You receive the documented workflow and full access, and we watch the first live runs to fix whatever real inputs break.',
+        ],
+      },
+      { type: 'h2', text: 'Agency, freelancer or do it yourself?' },
+      {
+        type: 'p',
+        text: 'There are three ways to buy AI automation services in Pakistan: an agency, a freelancer, or building it yourself. Each one suits a different business, and the right answer depends on how complex the task is and who will look after it afterwards.',
+      },
+      {
+        type: 'table',
+        caption: 'Comparing ways to get AI automation built',
+        head: ['', 'Agency', 'Freelancer', 'Do it yourself'],
+        rows: [
+          ['Best for', 'Business-critical or multi-tool workflows', 'One well-defined workflow', 'Simple links between two tools'],
+          ['Upfront cost', 'Highest', 'Lower', 'Your own time only'],
+          ['Speed to start', 'After scoping', 'Often quick', 'Immediate'],
+          ['Support after launch', 'Usually part of the agreement', 'Depends on availability', 'None beyond your own'],
+          ['Risk if the builder leaves', 'Low, if documented', 'Higher', 'Depends on your team'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'If the workflow touches customers, money or orders, the cost of it failing quietly is usually higher than the difference in build price. That is when a team with documentation and support behind it earns its fee.',
+      },
+      {
+        type: 'p-link',
+        before: 'If customer messages are the main bottleneck, it is worth reading ',
+        href: '/blog/do-you-need-an-ai-chatbot',
+        anchor: 'whether your business needs an AI chatbot',
+        after: ' before deciding what to build.',
+      },
+      {
+        type: 'p-link',
+        before: 'And if your leads already arrive on WhatsApp, our guide to ',
+        href: '/blog/whatsapp-first-lead-capture-for-local-business',
+        anchor: 'WhatsApp lead capture for local businesses',
+        after: ' covers the setup that automation is usually built on top of.',
+      },
+      { type: 'h2', text: 'Getting started with AI automation services in Pakistan' },
+      {
+        type: 'p-link',
+        before: 'Pick the one task that costs your team the most hours each week and start there. Our ',
+        href: '/services/ai-automation',
+        anchor: 'AI automation service',
+        after: ' maps that task, builds it on the tools you already use, and hands over a system you control.',
+      },
+      {
+        type: 'p-link',
+        before: 'Not sure which task to start with? ',
+        href: '/contact',
+        anchor: 'Tell us how your team spends its day',
+        after: ' and we will suggest the first workflow worth automating.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What are AI automation services?',
+        answer:
+          'AI automation services map a repetitive business task, build a system that performs it automatically using workflow tools and AI models, and connect it to the software you already use. Common examples are answering WhatsApp enquiries, following up leads, confirming orders, sending invoices and compiling reports, with a person still handling exceptions.',
+      },
+      {
+        question: 'How much do AI automation services cost in Pakistan?',
+        answer:
+          'There is a one-time build cost and a monthly running cost. The build depends on the number of steps, tools and exceptions in the workflow. Running costs are tool and AI subscriptions, mostly billed in US dollars. A reliable provider scopes the workflow first, then gives a fixed written quote and a running-cost estimate.',
+      },
+      {
+        question: 'Can AI automation work with WhatsApp in Pakistan?',
+        answer:
+          'Yes. Through the official WhatsApp Business API, software can send and receive messages, so enquiries can be answered, orders confirmed and reminders sent automatically. The API has rules on message templates and customer opt-in, so the setup needs to follow Meta’s policies, and a person should still be able to take over any conversation.',
+      },
+      {
+        question: 'How long does it take to set up an automation?',
+        answer:
+          'A single, well-defined workflow is usually a short project, because most of the work is mapping the process rather than building it. Larger systems are split into stages, so the first automation goes live and saves time while the next is built. A good provider commits to a timeline in writing after scoping.',
+      },
+      {
+        question: 'Will automation replace my staff?',
+        answer:
+          'In most small and medium businesses, no. Automation takes over the repetitive part of a role, such as retyping, chasing and copying between tools, so your staff can spend that time on customers and decisions. Anything involving money, complaints or judgement should still pass through a person, with the automation preparing the work.',
+      },
+    ],
+  },
 ];
 
 export function getPost(slug) {

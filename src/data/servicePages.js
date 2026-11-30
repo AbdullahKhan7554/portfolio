@@ -625,6 +625,7 @@ export const servicePages = [
     ],
     related: ['software-development', 'web-development', 'mobile-app-development'],
     reading: [
+      'ai-automation-services-pakistan',
       'what-is-ai-automation-small-business-examples',
       'n8n-vs-make-vs-zapier',
       'do-you-need-an-ai-chatbot',

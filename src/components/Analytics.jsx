@@ -1,5 +1,6 @@
 import Script from 'next/script';
 import { siteConfig } from '@/config/site';
+import { ConversionTracker } from '@/components/ConversionTracker';
 
 /**
  * Injects GA4 + Microsoft Clarity only when their IDs are configured.
@@ -24,6 +25,7 @@ export function Analytics() {
               gtag('config', '${ga4Id}', { anonymize_ip: true });
             `}
           </Script>
+          <ConversionTracker />
         </>
       ) : null}
 

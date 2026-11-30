@@ -12,8 +12,12 @@ import { Contact } from '@/components/sections/Contact';
 import { Section } from '@/components/ui/Section';
 import { RevealGroup, RevealItem } from '@/components/ui/Reveal';
 import { getServiceSummaries } from '@/data/servicePages';
+import { BlogCard } from '@/components/ui/BlogCard';
+import { posts } from '@/content/blog';
 import { buildMetadata } from '@/lib/seo';
 import { homepageGraphSchema, jsonLd } from '@/lib/schema';
+
+const latestPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
 export const metadata = buildMetadata({
   path: '/',
@@ -91,6 +95,19 @@ export default function HomePage() {
       <TechStack />
       <PricingTeaser />
       <FAQ />
+
+      {/* Latest articles — the 3 newest posts by date. No numbered eyebrow (like
+          "Explore" above) so the 01–09 section numbering is unaffected. */}
+      <Section title="Latest articles.">
+        <RevealGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+          {latestPosts.map((post) => (
+            <RevealItem key={post.slug} className="h-full">
+              <BlogCard post={post} />
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
+
       <Contact />
     </main>
   );

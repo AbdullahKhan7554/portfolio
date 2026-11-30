@@ -92,6 +92,9 @@ function Block({ block }) {
   if (block.type === 'h2') {
     return <h2 className="mt-10 font-display text-h3 text-text-strong">{block.text}</h2>;
   }
+  if (block.type === 'h3') {
+    return <h3 className="mt-8 font-display text-h4 text-text-strong">{block.text}</h3>;
+  }
   if (block.type === 'table') {
     return (
       <div className="mt-6 overflow-x-auto">

@@ -44,6 +44,7 @@ export function ContactForm({ defaultPackage = '' }) {
       if (res.ok) {
         setStatus('success');
         trackEvent(AnalyticsEvent.CONTACT_SUBMIT, { package: defaultPackage || 'none' });
+        trackEvent(AnalyticsEvent.GENERATE_LEAD, { form: 'contact', package: defaultPackage || 'none' });
       } else if (res.status === 503) {
         // Email not configured yet — guide to WhatsApp
         setStatus('fallback');
