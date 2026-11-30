@@ -945,6 +945,18 @@ export const posts = [
         type: 'p',
         text: 'That said, "just use a SaaS tool" becomes bad advice at a predictable point: when the workarounds stop being minor, when per-seat pricing outgrows the value, or when the process the software is bending is the thing your business actually competes on. This post is about recognising that point instead of guessing at it.',
       },
+      {
+        type: 'table',
+        caption: 'Off the shelf vs custom software at a glance',
+        head: ['', 'Custom software', 'Off-the-shelf software'],
+        rows: [
+          ['Cost', 'Higher upfront build cost, then ongoing maintenance', 'Low to start, recurring subscription that grows with users'],
+          ['Time to start', 'Weeks to months of scoping and building', 'Available immediately, often with a free trial'],
+          ['Flexibility', 'Built around your exact workflow', 'You adapt to how the product works'],
+          ['Ownership', 'You own the code and the data', 'The vendor owns the product; you rent access'],
+          ['Maintenance', 'Your responsibility, or your developer’s', 'Handled by the vendor'],
+        ],
+      },
       { type: 'h2', text: 'What off-the-shelf software actually gives you' },
       {
         type: 'ul',
@@ -978,7 +990,7 @@ export const posts = [
       { type: 'h2', text: 'The middle option most people miss' },
       {
         type: 'p',
-        text: 'The custom software vs off-the-shelf software choice is rarely binary. The most cost-effective answer is often to keep the off-the-shelf tools that already work, accounting and email and payroll and document storage, then build only the one workflow that is genuinely yours and wire it into the rest through their APIs.',
+        text: 'The off-the-shelf vs custom software choice is rarely binary. The most cost-effective answer is often to keep the off-the-shelf tools that already work, accounting and email and payroll and document storage, then build only the one workflow that is genuinely yours and wire it into the rest through their APIs.',
       },
       {
         type: 'p',

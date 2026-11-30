@@ -183,8 +183,9 @@ export const servicePages = [
     slug: 'software-development',
     metaTitle: 'Software Development Company in Lahore | Avenix Studio',
     metaDescription:
-      'Custom software development company in Lahore, Pakistan — web applications, internal tools and commerce platforms built on Next.js, React and Node.js.',
+      'Custom software development in Lahore: web apps, internal tools and platforms on Next.js and Node.js, with code you own. Send us your brief for a fixed quote.',
     keywords: [
+      'custom software development in Lahore',
       'software development company Lahore',
       'software development company Pakistan',
       'custom software development',
@@ -198,7 +199,7 @@ export const servicePages = [
       'Web Application Development',
     ],
     eyebrow: 'Software Development',
-    h1: 'Software Development Company in Lahore & Pakistan',
+    h1: 'Software Development Company in Lahore',
     intro:
       'We build custom software for businesses that have outgrown off-the-shelf tools: web applications, commerce platforms, internal systems. Built to be maintained, not rewritten.',
     /**
@@ -267,6 +268,84 @@ export const servicePages = [
       { label: 'Data', items: ['Supabase', 'PostgreSQL', 'MongoDB', 'Redis'] },
       { label: 'Delivery', items: ['Vercel', 'Docker', 'GitHub', 'CI/CD'] },
     ],
+    sections: [
+      {
+        heading: 'Custom software development, built around how you work',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Custom software development means building an application around your business, rather than reshaping your business around an application. Most of the projects we take on start the same way: a team has been running a core process across spreadsheets, WhatsApp groups and two or three subscriptions that do not talk to each other, and the gaps between them are costing hours every week.',
+          },
+          {
+            type: 'p',
+            text: 'We replace that with one system designed for the workflow you actually run. That might be an order management platform, a booking and scheduling tool, a client portal, or an internal dashboard that pulls data from the tools you already use. Each one is built on a modern, widely supported stack, so any competent developer can pick it up later, not just us.',
+          },
+        ],
+      },
+      {
+        heading: 'Custom software or an off-the-shelf tool?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Not every problem needs a custom build, and we would rather tell you that before you spend anything. If an existing tool covers your workflow with minor adjustments, buying it is usually cheaper and faster. Custom software earns its cost when the process is how your business competes, when your team is spending real hours on workarounds, or when the tools you need simply will not connect.',
+          },
+          {
+            type: 'p-link',
+            before: 'Our guide to ',
+            href: '/blog/custom-software-vs-off-the-shelf',
+            anchor: 'custom software vs off-the-shelf software',
+            after: ' sets out the signals that justify building, and when buying an existing tool is the better call.',
+          },
+        ],
+      },
+      // TODO(pricing): no approved PKR price range exists. If one is signed off,
+      // add it to this section. Do not estimate it.
+      {
+        heading: 'What custom software costs',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The cost of a custom build is driven by a handful of things: how many types of user the system has, how many other tools it has to integrate with, how complex the business rules are, and whether existing data has to be migrated. Two projects that sound alike in a sentence can be very different once those are written down. That is why we scope first and then quote a fixed figure, which only changes if the scope does.',
+          },
+          {
+            type: 'p-link',
+            before: 'For a fuller breakdown, read our guide to ',
+            href: '/blog/custom-software-cost-pakistan',
+            anchor: 'custom software development cost in Pakistan',
+            after: ', including how to compare two proposals fairly.',
+          },
+        ],
+      },
+      {
+        heading: 'Choosing a software house in Lahore',
+        blocks: [
+          {
+            type: 'p',
+            text: 'There are many software houses in Lahore, and the difference between them rarely shows on a website. What matters is whether you can see who will actually build your project, whether the proposal states the scope and deliverables in writing, whether the code and accounts will be yours at the end, and how the team communicates when something goes wrong.',
+          },
+          {
+            type: 'p',
+            text: 'We hold ourselves to those same tests. You get one point of contact, a written proposal with a fixed quote and timeline, working builds at each milestone, and a full handover of the repository, accounts and documentation when the project ends.',
+          },
+          {
+            type: 'p-link',
+            before: 'If you are comparing studios, our guide on ',
+            href: '/blog/how-to-hire-a-software-house-in-lahore',
+            anchor: 'how to hire a software house in Lahore',
+            after: ' lists the questions to ask in the first call and the warning signs to look out for.',
+          },
+        ],
+      },
+      {
+        heading: 'Working with us from Lahore or abroad',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Clients in Lahore work with a team in their own city and time zone. Clients elsewhere in Pakistan and abroad work with us remotely, with calls scheduled around their time zone and written updates between them. The process, the proposal and the handover are the same either way.',
+          },
+        ],
+      },
+    ],
     caseStudies: {
       note: 'Recent builds where the engineering, not the page count, was the work.',
       slugs: ['electronics-store', 'seven-guys'],
@@ -277,6 +356,8 @@ export const servicePages = [
         answer:
           'A software development company designs, builds, tests and maintains custom software for a client. At Avenix Studio that means scoping the workflow, choosing the architecture, building and testing the application, deploying it, then handing the code and accounts to the client.',
       },
+      // TODO(pricing): no approved PKR range exists. If one is signed off, add
+      // it to this answer. Do not estimate it.
       {
         question: 'How much does custom software cost in Pakistan?',
         answer:
@@ -293,9 +374,14 @@ export const servicePages = [
           'Yes. You own one hundred per cent of the code, the content and the accounts. Everything is handed over at the end of the project and nothing is locked to a proprietary platform or to us as a vendor.',
       },
       {
-        question: 'Do you work with clients outside Pakistan?',
+        question: 'Do you work with clients outside Lahore and outside Pakistan?',
         answer:
-          'Yes. The studio is based in Lahore and works with clients in Pakistan and internationally, remotely. Communication is over email and WhatsApp with a single point of contact, and calls are scheduled around the client time zone.',
+          'Yes. The studio is based in Lahore and works with local clients as well as clients elsewhere in Pakistan and internationally, remotely. Communication is over email and WhatsApp with a single point of contact, and calls are scheduled around the client time zone.',
+      },
+      {
+        question: 'Do you provide support after launch?',
+        answer:
+          'Yes. Every project includes a support window after go-live for anything that surfaces in real use. After that, ongoing maintenance, updates and new features are available on request, so the software keeps pace with your business and with the platforms it runs on.',
       },
       {
         question: 'Can you take over an existing codebase?',
@@ -314,10 +400,14 @@ export const servicePages = [
   // ==========================================================================
   {
     slug: 'ai-automation',
-    metaTitle: 'AI Automation Services in Pakistan & AI Agents | Avenix Studio',
+    metaTitle: 'AI Automation Agency in Pakistan | Avenix Studio',
     metaDescription:
-      'AI automation services for growing businesses — workflow automation, AI agents and chatbots wired into the tools you already run. Avenix Studio, Lahore.',
+      'AI automation for businesses in Pakistan: workflows, AI agents and WhatsApp chatbots built on the tools you already use. Send us a workflow for a fixed quote.',
     keywords: [
+      'AI automation agency Pakistan',
+      'AI automation for businesses in Pakistan',
+      'AI business automation',
+      'AI automation for small business',
       'AI automation services Pakistan',
       'AI automation agency Lahore',
       'AI agent development Pakistan',
@@ -332,7 +422,7 @@ export const servicePages = [
       'AI Chatbot Development',
     ],
     eyebrow: 'AI Automation',
-    h1: 'AI Automation Services in Pakistan',
+    h1: 'AI Automation Agency in Pakistan',
     intro:
       'We automate the repetitive work that quietly eats your team’s week: lead routing, follow-up, data entry, hand-offs. We build AI agents that plug into the tools you already run.',
     lede: 'AI automation is the use of AI models and workflow tools to carry out repeatable business tasks without a person doing them by hand. Avenix Studio builds these systems for businesses in Pakistan and internationally: we map the workflow, connect the tools, build and test the automation, then hand over a system the client controls.',
@@ -396,6 +486,85 @@ export const servicePages = [
       { label: 'Patterns', items: ['AI Agents', 'RAG'] },
       { label: 'Channels', items: ['WhatsApp Business API', 'REST APIs', 'Supabase'] },
     ],
+    sections: [
+      {
+        heading: 'AI business automation: what it actually covers',
+        blocks: [
+          {
+            type: 'p',
+            text: 'AI business automation is not one product you switch on. It is a set of small systems, each one taking a task your team repeats every day and running it without someone sitting at a keyboard. Some of those systems need an AI model because the input is messy: a customer message, a scanned invoice, a voice note. Others need no AI at all, just a reliable connection between two tools that do not talk to each other today.',
+          },
+          {
+            type: 'p',
+            text: 'Most of the work we are asked to do falls into a handful of patterns:',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Enquiry handling. Messages from your website, WhatsApp or Instagram are read, sorted by what the person wants, and routed to the right person with the context attached.',
+              'Data entry between tools. A form submission becomes a CRM record, an order becomes a row in the sheet your accounts team uses, and nobody copies anything by hand.',
+              'Document extraction. Invoices, receipts, CVs and order forms are read and the fields that matter are pulled into a structured record for a person to check.',
+              'Follow-up and reminders. Quotes, appointments and unpaid invoices get chased on a schedule instead of depending on someone remembering.',
+              'Reporting. The weekly numbers someone currently assembles from three tabs are compiled and sent automatically.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'AI automation for small business: where to start',
+        blocks: [
+          {
+            type: 'p',
+            text: 'AI automation for small business works best when it starts small. The mistake we see most often is a business trying to automate everything at once, ending up with a fragile system nobody understands, and switching it off a month later. The better approach is to pick one task that happens often, follows a clear rule and costs real hours each week, automate that properly, and only then move to the next.',
+          },
+          {
+            type: 'p',
+            text: 'A small business usually has fewer tools and fewer people than a large one, which makes this easier, not harder. There are fewer systems to connect, the person who does the task by hand is easy to find and ask, and the effect of saving a few hours a week is felt immediately by the owner.',
+          },
+          {
+            type: 'p-link',
+            before: 'If you are still working out what is realistic, our guide to ',
+            href: '/blog/what-is-ai-automation-small-business-examples',
+            anchor: 'AI automation for small businesses, with examples',
+            after: ' walks through concrete workflows and what each one takes to set up.',
+          },
+        ],
+      },
+      {
+        heading: 'Choosing the tools behind the automation',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Under the hood, most automations combine a workflow platform with an AI model. The workflow platform handles the triggers, the steps and the connections to your apps; the model handles the parts that need reading or judgement. We mainly build on n8n and Make, and choose between them per project based on how complex the logic is, how much volume it will run, and who on your side will maintain it.',
+          },
+          {
+            type: 'p-link',
+            before: 'For a plain comparison of the three most common platforms, read ',
+            href: '/blog/n8n-vs-make-vs-zapier',
+            anchor: 'n8n vs Make vs Zapier',
+            after: '. It covers pricing models, hosting and where each one tends to break.',
+          },
+        ],
+      },
+      {
+        heading: 'AI automation for businesses in Pakistan',
+        blocks: [
+          {
+            type: 'p',
+            text: 'A few things change when the business is in Pakistan. WhatsApp is where most customers start a conversation, so the WhatsApp Business API is often the first channel we connect. Customers write in a mix of English, Urdu and Roman Urdu, so we test any AI step against real messages from your own inbox before it goes live, not against tidy examples. And most automation tools and AI models bill in US dollars, so we plan the running costs with you up front and set the system up in accounts you own and pay for directly.',
+          },
+        ],
+      },
+      {
+        heading: 'What stays with a person',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Good automation is clear about where it stops. Refunds, pricing exceptions, complaints and anything with legal or financial weight are routed to a person, with the automation preparing the work instead of making the decision. Every run is logged, so when something unexpected comes through you can see exactly what happened and why. That is what makes an automated system something a business can trust, rather than something it has to keep checking on.',
+          },
+        ],
+      },
+    ],
     caseStudies: {
       /**
        * HONEST DISCLOSURE, NOT A HEDGE. There is no AI-automation case study in
@@ -412,7 +581,7 @@ export const servicePages = [
           'AI automation is using AI models together with workflow tools to complete repeatable business tasks without a person doing them manually. Typical examples are routing and replying to enquiries, extracting information from documents or messages, updating records across systems, and triggering follow-up at the right moment.',
       },
       {
-        question: 'What can realistically be automated in my business?',
+        question: 'What can AI automate in a small business?',
         answer:
           'The best candidates are tasks that happen often, follow a rule, and do not need judgement: enquiry routing, data entry between tools, first-line question answering, appointment and follow-up reminders, report assembly. Anything that does need judgement is better designed as an agent that prepares the work and a person who approves it.',
       },
@@ -425,6 +594,23 @@ export const servicePages = [
         question: 'Do you use our existing tools or replace them?',
         answer:
           'We build on the tools you already pay for wherever possible. Automations connect to your CRM, inbox, spreadsheets and WhatsApp instead of asking your team to adopt another system, and credentials stay in your accounts.',
+      },
+      // TODO(pricing): no approved PKR range exists. If one is signed off, add it
+      // to this answer. Do not estimate it.
+      {
+        question: 'How much does AI automation cost in Pakistan?',
+        answer:
+          'There are two costs: building the automation, and running it. We quote the build per project, as a fixed figure agreed before work starts, because a single enquiry-routing workflow and a multi-step AI agent are very different jobs. Running costs are the subscriptions for the workflow platform and the AI model, usually billed in US dollars to your own accounts, and we estimate them with you during scoping so there are no surprises.',
+      },
+      {
+        question: 'Which tools do you use for AI automation?',
+        answer:
+          'For workflows we mainly use n8n and Make. For the AI steps we work with models from OpenAI, Google (Gemini) and Anthropic (Claude), chosen per task. Channels and data usually include the WhatsApp Business API, REST APIs to your existing software, and Supabase where a database is needed.',
+      },
+      {
+        question: 'Is AI automation worth it for a small business?',
+        answer:
+          'It is worth it when the task is frequent, rule-based and currently costs real hours every week. It is not worth it for a task that happens a few times a month, or one where every case is different. During scoping we look at how often the task runs and how long it takes by hand, and if the numbers do not justify a build we say so.',
       },
       {
         question: 'How long does an automation take to build?',
@@ -450,8 +636,12 @@ export const servicePages = [
     slug: 'mobile-app-development',
     metaTitle: 'Mobile App Development Company in Lahore | Avenix Studio',
     metaDescription:
-      'Mobile app development in Lahore, Pakistan. Cross-platform iOS and Android apps in React Native and Flutter — one codebase, concept to store listing.',
+      'App developers in Lahore building Android and iOS apps in React Native and Flutter, from scope to App Store and Google Play. Ask us for a fixed quote today.',
     keywords: [
+      'mobile app development company in Lahore',
+      'app developers in Lahore',
+      'Android app development Lahore',
+      'iOS app development Lahore',
       'mobile app development Lahore',
       'mobile app development company in Pakistan',
       'React Native app development',
@@ -465,7 +655,7 @@ export const servicePages = [
       'Android App Development',
     ],
     eyebrow: 'Mobile Apps',
-    h1: 'Mobile App Development in Lahore & Pakistan',
+    h1: 'Mobile App Development Company in Lahore',
     intro:
       'Cross-platform apps taken from concept through to store listing. One codebase that feels native on both iOS and Android, built by the team that will still be there after launch.',
     lede: 'Avenix Studio builds cross-platform mobile applications from its base in Lahore, Pakistan, for clients locally and internationally. We use React Native and Flutter so a single codebase serves both iOS and Android, and we handle the work through to submission on the App Store and Google Play.',
@@ -529,6 +719,96 @@ export const servicePages = [
       { label: 'Data', items: ['PostgreSQL', 'MongoDB', 'REST APIs'] },
       { label: 'Design', items: ['Figma', 'Lottie'] },
     ],
+    sections: [
+      {
+        heading: 'Android and iOS app development in Lahore',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Most businesses need their app on both Android and iOS. In Pakistan, Android carries most of the market, but a meaningful share of customers are on iPhone. Building two separate apps doubles the work and means every feature has to be designed, built and tested twice. That is why our Android and iOS app development in Lahore is built cross-platform by default: one codebase, released to both stores together, with the same features on each.',
+          },
+          {
+            type: 'p',
+            text: 'Cross-platform does not mean an app that feels generic. Navigation, gestures, permissions and system dialogs follow each platform’s own conventions, and we test on real Android and iOS devices throughout the build rather than only in a simulator. Where an app genuinely needs native code for a specific device feature, we write that part natively and keep the rest shared.',
+          },
+        ],
+      },
+      {
+        heading: 'Working with app developers in Lahore',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Hiring app developers in Lahore gives you a team in your own time zone who understand how your customers pay, message and use their phones. For clients abroad, it means a team that schedules calls around your working day and keeps you updated in writing between them.',
+          },
+          {
+            type: 'p',
+            text: 'Whichever applies to you, the engagement is set up the same way:',
+          },
+          {
+            type: 'ul',
+            items: [
+              'One point of contact for the whole project, not a different person every week.',
+              'Milestone builds you can install on your own phone and use, so progress is something you can test rather than a status report.',
+              'Developer accounts on the App Store and Google Play registered in your name, so you own the listings.',
+              'The source code, backend and documentation handed over at the end, with nothing locked to us.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'React Native or Flutter?',
+        blocks: [
+          {
+            type: 'p',
+            text: 'We build in both, and the right choice depends on the project rather than on preference. If you already have a React or Next.js web platform, React Native usually lets the app share logic and developers with it. If the design is highly custom and needs to look identical on every device, Flutter is often the cleaner fit. We make the recommendation during scoping and explain the trade-off in plain terms.',
+          },
+          {
+            type: 'p-link',
+            before: 'For the full comparison, read our guide to ',
+            href: '/blog/react-native-vs-flutter',
+            anchor: 'React Native vs Flutter',
+            after: ', which covers performance, ecosystem and long-term maintenance.',
+          },
+        ],
+      },
+      // TODO(pricing): no approved PKR app price range exists. If one is signed
+      // off, add it to this section. Do not estimate it.
+      {
+        heading: 'What decides the cost of an app',
+        blocks: [
+          {
+            type: 'p',
+            text: 'App cost is driven by a short list of things: how many screens and user roles there are, whether the app needs payments, maps, chat or offline support, whether a backend has to be built or one already exists, and how custom the design is. Two apps that sound similar in a sentence can be very different builds once those are written down, which is why we quote per project, as a fixed figure, after scoping.',
+          },
+          {
+            type: 'p-link',
+            before: 'Our guide to ',
+            href: '/blog/mobile-app-development-cost-pakistan',
+            anchor: 'mobile app development cost in Pakistan',
+            after: ' explains each of these factors and how to compare quotes from different developers fairly.',
+          },
+        ],
+      },
+      {
+        heading: 'What to prepare before you contact us',
+        blocks: [
+          {
+            type: 'p',
+            text: 'You do not need a full specification to start a conversation. A short note covering the points below is enough for us to come back with useful questions and, after scoping, a fixed quote and timeline:',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Who the app is for, and the one job it has to do for them.',
+              'Whether you already have a website, a backend or an existing app it needs to work with.',
+              'Any features you know are essential, such as payments, bookings, notifications or a login.',
+              'Apps you like, and what specifically you like about them.',
+              'When you need the first version live, and why that date matters.',
+            ],
+          },
+        ],
+      },
+    ],
     caseStudies: {
       /** Same disclosure rule as AI automation — see the note there. */
       note: 'Our published case studies are web platforms. We have not published a mobile app case study yet, so these are the closest recent builds: same team, same product engineering behind the interface.',
@@ -559,6 +839,16 @@ export const servicePages = [
         question: 'Can you build the backend as well as the app?',
         answer:
           'Yes, and we prefer to. When the same team builds the API and the app, the data model is designed against the screens that consume it, which removes a whole category of integration problems later.',
+      },
+      {
+        question: 'Do you build both Android and iOS apps in Lahore?',
+        answer:
+          'Yes. Our team in Lahore builds for both platforms from one cross-platform codebase, so Android and iOS ship together with the same features. Clients outside Lahore and outside Pakistan work with us remotely in the same way.',
+      },
+      {
+        question: 'How long does it take to build a mobile app?',
+        answer:
+          'It depends on the scope of version one, so we commit to a timeline in the proposal rather than quoting a general figure. Projects are split into milestones, each ending in a build you can install and use, and store review time is planned into the schedule.',
       },
       {
         question: 'What happens after the app is launched?',

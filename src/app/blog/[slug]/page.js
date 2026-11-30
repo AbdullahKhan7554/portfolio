@@ -92,6 +92,45 @@ function Block({ block }) {
   if (block.type === 'h2') {
     return <h2 className="mt-10 font-display text-h3 text-text-strong">{block.text}</h2>;
   }
+  if (block.type === 'table') {
+    return (
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full border-collapse text-left text-body-sm text-muted">
+          {block.caption && (
+            <caption className="mb-2 text-left font-display text-h4 text-text-strong">
+              {block.caption}
+            </caption>
+          )}
+          <thead>
+            <tr>
+              {block.head.map((h, i) => (
+                <th key={i} scope="col" className="border-b border-border px-3 py-2 font-semibold text-text-strong">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row) => (
+              <tr key={row[0]}>
+                {row.map((cell, i) =>
+                  i === 0 ? (
+                    <th key={i} scope="row" className="border-b border-border px-3 py-2 font-semibold text-text-strong">
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={i} className="border-b border-border px-3 py-2">
+                      {cell}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
   if (block.type === 'ul') {
     return (
       <ul className="mt-4 flex list-disc flex-col gap-2 pl-5 text-body text-muted marker:text-accent">
