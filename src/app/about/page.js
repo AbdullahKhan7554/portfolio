@@ -29,7 +29,7 @@ export const metadata = buildMetadata({
    * — are retained; only the trailing service list is replaced.
    */
   description:
-    'Avenix Studio is a software and AI studio in Lahore, Pakistan, building since 2023 — how we work, the standards we hold, and who is accountable for the work.',
+    'Avenix Studio is a software house in Lahore building websites, mobile apps and AI automation for businesses since 2023.',
   path: '/about',
 });
 
@@ -85,7 +85,7 @@ export default function AboutPage() {
       <PageHeader
         className="theme-dark bg-bg"
         eyebrow="01 — About Avenix Studio"
-        title="We build digital products with intent."
+        title="About Avenix Studio, a Software House in Lahore"
         intro="Avenix Studio is a digital product studio. Strategy, design, engineering, AI and growth sit in one place, aimed at products that earn their keep in a business."
         breadcrumbs={[
           { name: 'Home', path: '/' },

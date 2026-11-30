@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { STREET_ADDRESS, HAS_STREET_ADDRESS } from '@/config/localBusiness';
 import {
   motion,
   useMotionValue,
@@ -260,6 +261,7 @@ export function FooterPremium() {
             </span>
             <span className="inline-flex items-center gap-2">
               <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {HAS_STREET_ADDRESS && `${STREET_ADDRESS}, `}
               {siteConfig.contact.address.locality}, {siteConfig.contact.address.region},
               Pakistan
             </span>

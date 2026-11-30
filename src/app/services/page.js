@@ -21,7 +21,7 @@ import { getPageHero } from '@/content/pageHeroes';
  * services have to come before the brand, not after it.
  */
 export const metadata = buildMetadata({
-  absoluteTitle: 'Software, AI, Mobile App & SEO Services | Avenix Studio',
+  absoluteTitle: 'Web, Software, AI & SEO Services in Lahore | Avenix Studio',
   /*
    * GSC 90d: /services took 157 impressions at position 7.50 and ZERO clicks,
    * while / converted 11.44% at a near-identical position 6.44. The snippet was
@@ -59,7 +59,7 @@ export default function ServicesPage() {
       <PageHeader
         hero={getPageHero('/services')}
         eyebrow="Services"
-        title="Web that works as hard as you do."
+        title="Software, Web & AI Services in Lahore"
         intro="Every engagement is scoped around a real business outcome. You see the process and a fixed quote before any work begins."
         breadcrumbs={[
           { name: 'Home', path: '/' },
