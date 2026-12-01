@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowUpRight, ArrowRight, Check } from 'lucide-react';
-import { caseStudies, getCaseStudy } from '@/content/caseStudies';
+import { caseStudies, getCaseStudy, getIndexedCaseStudies } from '@/content/caseStudies';
 import { getServicePage } from '@/data/servicePages';
 import { BrowserMock } from '@/components/ui/BrowserMock';
 import { Counter } from '@/components/ui/Counter';
@@ -57,8 +57,13 @@ export default async function CaseStudyPage({ params }) {
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
-  const others = caseStudies.filter((c) => c.slug !== study.slug && c.featured).slice(0, 1);
-  const next = others[0] || caseStudies.find((c) => c.slug !== study.slug);
+  // "Next project" walks the indexed set in order and wraps, so every
+  // advertised case study gets a crawlable link from its predecessor. (It used
+  // to always point at the first featured build, which left most studies with
+  // a single incoming link.) Unlisted studies point at the first indexed one.
+  const indexed = getIndexedCaseStudies();
+  const pos = indexed.findIndex((c) => c.slug === study.slug);
+  const next = indexed.length > 1 ? indexed[(pos + 1) % indexed.length] : null;
 
   const crumbs = [
     { name: 'Home', path: '/' },

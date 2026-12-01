@@ -165,12 +165,46 @@ function resolveRelated(ref) {
   return p && { href: p.href ?? `/blog/${p.slug}`, eyebrow: p.category, title: p.title };
 }
 
+/**
+ * Topic clusters for "Related articles", keyed by post `category`:
+ * AI/automation together; software, cost and app posts together; SEO, website
+ * and local posts together. A category missing here falls into 'web'.
+ */
+const CLUSTER = {
+  'AI Automation': 'ai',
+  'Software Development': 'software',
+  'Mobile Apps': 'software',
+  SEO: 'web',
+  'Web Development': 'web',
+  Performance: 'web',
+  Conversion: 'web',
+};
+const clusterOf = (p) => CLUSTER[p.category] ?? 'web';
+
+/**
+ * Three posts from the same cluster. Posts NOT already shown under "Keep
+ * reading" come first (so the two lists add links rather than repeat them),
+ * newest first within each group.
+ */
+function relatedArticles(post) {
+  const already = new Set(post.related ?? []);
+  return posts
+    .filter((p) => p.slug !== post.slug && clusterOf(p) === clusterOf(post))
+    .sort(
+      (a, b) =>
+        Number(already.has(a.slug)) - Number(already.has(b.slug)) ||
+        b.date.localeCompare(a.date),
+    )
+    .slice(0, 3);
+}
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post || post.href) notFound();
 
   const related = (post.related ?? []).map(resolveRelated).filter(Boolean);
+  const relatedPosts = relatedArticles(post);
 
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -273,6 +307,26 @@ export default async function BlogPostPage({ params }) {
                     </span>
                     <span className="font-display text-h4 text-text-strong underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-accent">
                       {r.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
+
+        {relatedPosts.length > 0 && (
+          <Reveal className="measure mt-12">
+            <h2 className="font-display text-h3 text-text-strong">Related articles</h2>
+            <ul className="mt-6 flex flex-col divide-y divide-border border-y border-border">
+              {relatedPosts.map((p) => (
+                <li key={p.slug}>
+                  <Link href={p.href ?? `/blog/${p.slug}`} className="group flex flex-col gap-1 py-4">
+                    <span className="font-mono text-eyebrow uppercase tracking-[0.14em] text-accent">
+                      {p.category}
+                    </span>
+                    <span className="font-display text-h4 text-text-strong underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-accent">
+                      {p.title}
                     </span>
                   </Link>
                 </li>

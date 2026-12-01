@@ -21,7 +21,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files — NEVER commit secrets
-.env
+
 .env*.local
 .env.local
 .env.development.local

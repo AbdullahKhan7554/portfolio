@@ -3,6 +3,8 @@ import { WorkGallery } from '@/components/work/WorkGallery';
 import { buildMetadata } from '@/lib/seo';
 import { breadcrumbSchema, jsonLd } from '@/lib/schema';
 import { getPageHero } from '@/content/pageHeroes';
+import { getIndexedCaseStudies } from '@/content/caseStudies';
+import Link from 'next/link';
 
 export const metadata = buildMetadata({
   title: 'Work',
@@ -45,6 +47,26 @@ export default async function WorkPage({ searchParams }) {
           on the site rather than being a value invented here. */}
       <section className="container-page py-[clamp(var(--space-12),10vw,var(--space-24))]">
         <WorkGallery initialType={type} />
+
+        {/* ALL CASE STUDIES — a plain server-rendered index of every case study
+            in the sitemap. The gallery above is filterable, so with a ?type
+            filter it renders only a subset; this list guarantees every
+            /work/<slug> page always has a normal link from /work. */}
+        <nav aria-label="All case studies" className="mt-16 border-t border-border pt-8">
+          <h2 className="font-display text-h4 text-text-strong">All case studies</h2>
+          <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+            {getIndexedCaseStudies().map((study) => (
+              <li key={study.slug}>
+                <Link
+                  href={`/work/${study.slug}`}
+                  className="text-body-sm text-text underline decoration-transparent underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                >
+                  {study.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </section>
     </main>
   );

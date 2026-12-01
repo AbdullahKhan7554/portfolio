@@ -31,6 +31,7 @@ const EASE_OUT = [0.16, 1, 0.3, 1];
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
+  { label: 'Founder', href: '/founder' },
   { label: 'Services', href: '/services' },
   { label: 'Projects', href: '/work' },
   { label: 'Blog', href: '/blog' },

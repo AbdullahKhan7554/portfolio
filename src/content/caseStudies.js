@@ -1,3 +1,5 @@
+import { servicePages } from '@/data/servicePages';
+
 /**
  * Case studies — built from Abdullah's 6 real projects (PRD §7.2).
  * INTEGRITY RULE: only metrics documented in the PRD are stated as results.
@@ -591,6 +593,20 @@ export function getShowcaseCaseStudies() {
   return SHOWCASE_ORDER.map((slug) => caseStudies.find((c) => c.slug === slug)).filter(
     Boolean,
   );
+}
+
+/**
+ * Every case study that is LINKED and advertised in the sitemap: the /work
+ * showcase (in SHOWCASE_ORDER) followed by any extra study a /services/<slug>
+ * page links to. Single source for sitemap.js, the /work "All case studies"
+ * list and the case-study "Next project" cycle, so the three cannot drift.
+ */
+export function getIndexedCaseStudies() {
+  const slugs = new Set([
+    ...SHOWCASE_ORDER,
+    ...servicePages.flatMap((s) => s.caseStudies.slugs),
+  ]);
+  return [...slugs].map(getCaseStudy).filter(Boolean);
 }
 
 /** Filter pills, narrowed to the types actually present in the showcase. */

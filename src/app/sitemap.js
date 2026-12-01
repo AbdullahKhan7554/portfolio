@@ -1,6 +1,6 @@
 import { siteConfig } from '@/config/site';
-import { getShowcaseCaseStudies, getCaseStudy } from '@/content/caseStudies';
-import { getServicePagePaths, servicePages } from '@/data/servicePages';
+import { getIndexedCaseStudies } from '@/content/caseStudies';
+import { getServicePagePaths } from '@/data/servicePages';
 import { posts } from '@/content/blog';
 
 /**
@@ -45,11 +45,8 @@ export default function sitemap() {
   // Only LINKED case studies are advertised: the /work showcase plus any that a
   // /services/<slug> page links to. The rest still build and resolve by direct
   // URL, but listing pages that nothing links to would submit orphaned URLs.
-  const workSlugs = new Set([
-    ...getShowcaseCaseStudies().map((c) => c.slug),
-    ...servicePages.flatMap((s) => s.caseStudies.slugs).filter(getCaseStudy),
-  ]);
-  const workRoutes = [...workSlugs].map((slug) => ({
+  const workSlugs = getIndexedCaseStudies().map((c) => c.slug);
+  const workRoutes = workSlugs.map((slug) => ({
     url: `${siteConfig.url}/work/${slug}`,
     lastModified: staticLastModified,
     changeFrequency: 'yearly',
