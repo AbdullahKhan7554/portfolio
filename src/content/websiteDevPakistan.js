@@ -453,7 +453,7 @@ export const wdpBlocks = [
   {
     type: 'p',
     text:
-      'This guide draws on Avenix Studio’s first-hand experience building and rebuilding websites across Pakistan, current 2026 market pricing, and the authoritative sources below. Pricing figures are indicative; exchange rates and live statistics should be confirmed against the latest sources before publishing.',
+      'This guide is based on Avenix Studio’s hands-on experience building websites for businesses across Pakistan, along with the sources below. Prices are indicative and can change with project scope.',
   },
   {
     type: 'sources',
