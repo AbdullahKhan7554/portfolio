@@ -171,6 +171,20 @@ function Block({ block }) {
           ))}
         </ul>
       );
+    case 'p-link':
+      // A paragraph with exactly one internal link; every value is a plain string.
+      return (
+        <p className="mt-4 text-body text-muted">
+          {block.before}
+          <Link
+            href={block.href}
+            className="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+          >
+            {block.anchor}
+          </Link>
+          {block.after}
+        </p>
+      );
     default:
       return <p className="mt-4 text-body text-muted">{block.text}</p>;
   }

@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/Button';
 import { buildMetadata } from '@/lib/seo';
 import { breadcrumbSchema, faqSchema, jsonLd } from '@/lib/schema';
 import { siteConfig, DISPLAY_EMAIL } from '@/config/site';
-import { getCaseStudy } from '@/content/caseStudies';
 
 export function generateStaticParams() {
   return posts.filter((p) => !p.href).map((p) => ({ slug: p.slug }));
@@ -20,6 +19,7 @@ export async function generateMetadata({ params }) {
   if (!post) return buildMetadata({ title: 'Post not found', noIndex: true });
   return buildMetadata({
     title: post.title,
+    absoluteTitle: post.seoTitle,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
   });
@@ -33,7 +33,7 @@ function articleSchema(post) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updatedAt ?? post.date,
     articleSection: post.category,
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
@@ -59,7 +59,7 @@ function articleSchema(post) {
   };
 }
 
-function Block({ block }) {
+function Block({ block, id }) {
   /*
    * 'p-link' — a paragraph carrying exactly one internal link.
    *
@@ -90,7 +90,11 @@ function Block({ block }) {
     );
   }
   if (block.type === 'h2') {
-    return <h2 className="mt-10 font-display text-h3 text-text-strong">{block.text}</h2>;
+    return (
+      <h2 id={id} className="mt-10 scroll-mt-32 font-display text-h3 text-text-strong">
+        {block.text}
+      </h2>
+    );
   }
   if (block.type === 'h3') {
     return <h3 className="mt-8 font-display text-h4 text-text-strong">{block.text}</h3>;
@@ -147,25 +151,6 @@ function Block({ block }) {
 }
 
 /**
- * Resolve one `related` ref from content/blog.js to a link. Refs are a post
- * slug, `work/<case-study-slug>`, or `free-audit`. Labels come from the target's
- * own data, so a ref can never claim something its page does not say; a ref
- * that no longer resolves drops out instead of rendering a 404 link.
- */
-function resolveRelated(ref) {
-  if (ref === 'free-audit') {
-    // Mirrors the H1 in app/free-audit/page.js.
-    return { href: '/free-audit', eyebrow: 'Free audit', title: 'A free 5-point review of your website' };
-  }
-  if (ref.startsWith('work/')) {
-    const study = getCaseStudy(ref.slice(5));
-    return study && { href: `/${ref}`, eyebrow: `Case study · ${study.niche}`, title: study.title };
-  }
-  const p = getPost(ref);
-  return p && { href: p.href ?? `/blog/${p.slug}`, eyebrow: p.category, title: p.title };
-}
-
-/**
  * Topic clusters for "Related articles", keyed by post `category`:
  * AI/automation together; software, cost and app posts together; SEO, website
  * and local posts together. A category missing here falls into 'web'.
@@ -182,20 +167,43 @@ const CLUSTER = {
 const clusterOf = (p) => CLUSTER[p.category] ?? 'web';
 
 /**
- * Three posts from the same cluster. Posts NOT already shown under "Keep
- * reading" come first (so the two lists add links rather than repeat them),
- * newest first within each group.
+ * "Related articles": exactly three unique posts. The post's hand-picked
+ * `related` post slugs come first (work/ and free-audit refs are not posts and
+ * are skipped), then same-cluster posts newest first, then any other post
+ * newest first if the cluster runs short. A Set keeps the list duplicate-free.
  */
 function relatedArticles(post) {
-  const already = new Set(post.related ?? []);
-  return posts
-    .filter((p) => p.slug !== post.slug && clusterOf(p) === clusterOf(post))
-    .sort(
-      (a, b) =>
-        Number(already.has(a.slug)) - Number(already.has(b.slug)) ||
-        b.date.localeCompare(a.date),
-    )
-    .slice(0, 3);
+  const byDate = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+  const candidates = [
+    ...(post.related ?? []).map(getPost).filter(Boolean),
+    ...byDate.filter((p) => clusterOf(p) === clusterOf(post)),
+    ...byDate,
+  ];
+  const seen = new Set([post.slug]);
+  const out = [];
+  for (const p of candidates) {
+    if (seen.has(p.slug)) continue;
+    seen.add(p.slug);
+    out.push(p);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
+/** URL-safe id for an H2, unique within the post. */
+function headingIds(content) {
+  const used = new Map();
+  return content.map((block) => {
+    if (block.type !== 'h2') return null;
+    const base =
+      block.text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'section';
+    const n = used.get(base) ?? 0;
+    used.set(base, n + 1);
+    return n ? `${base}-${n + 1}` : base;
+  });
 }
 
 export default async function BlogPostPage({ params }) {
@@ -203,8 +211,12 @@ export default async function BlogPostPage({ params }) {
   const post = getPost(slug);
   if (!post || post.href) notFound();
 
-  const related = (post.related ?? []).map(resolveRelated).filter(Boolean);
   const relatedPosts = relatedArticles(post);
+  const ids = headingIds(post.content);
+  // Auto table of contents — only on posts long enough to need one (4+ H2s).
+  const toc = post.content
+    .map((block, i) => block.type === 'h2' && { id: ids[i], text: block.text })
+    .filter(Boolean);
 
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -249,14 +261,42 @@ export default async function BlogPostPage({ params }) {
         <div className="flex flex-wrap items-center gap-3 font-mono text-caption uppercase tracking-[0.12em] text-faint">
           <span className="text-accent">{post.category}</span>
           <span>{formatDate(post.date)}</span>
+          {post.updatedAt && (
+            <span>
+              Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+            </span>
+          )}
           <span>{post.readingTime}</span>
         </div>
       </PageHeader>
 
       <article className="container-page pb-[clamp(var(--space-12),10vw,var(--space-24))]">
+        {toc.length >= 4 && (
+          <nav
+            aria-label="Table of contents"
+            className="measure mb-8 border-y border-border py-6"
+          >
+            <p className="font-mono text-eyebrow uppercase tracking-[0.14em] text-accent">
+              In this article
+            </p>
+            <ol className="mt-4 flex list-decimal flex-col gap-2 pl-5 text-body-sm marker:text-accent">
+              {toc.map((h) => (
+                <li key={h.id}>
+                  <a
+                    href={`#${h.id}`}
+                    className="text-text-strong underline decoration-transparent underline-offset-4 transition-colors hover:decoration-accent"
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
         <Reveal className="measure">
           {post.content.map((block, i) => (
-            <Block key={i} block={block} />
+            <Block key={i} block={block} id={ids[i] ?? undefined} />
           ))}
         </Reveal>
 
@@ -295,26 +335,6 @@ export default async function BlogPostPage({ params }) {
           </Reveal>
         )}
 
-        {related.length > 0 && (
-          <Reveal className="measure mt-12">
-            <h2 className="font-display text-h3 text-text-strong">Keep reading</h2>
-            <ul className="mt-6 flex flex-col divide-y divide-border border-y border-border">
-              {related.map((r) => (
-                <li key={r.href}>
-                  <Link href={r.href} className="group flex flex-col gap-1 py-4">
-                    <span className="font-mono text-eyebrow uppercase tracking-[0.14em] text-accent">
-                      {r.eyebrow}
-                    </span>
-                    <span className="font-display text-h4 text-text-strong underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-accent">
-                      {r.title}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        )}
-
         {relatedPosts.length > 0 && (
           <Reveal className="measure mt-12">
             <h2 className="font-display text-h3 text-text-strong">Related articles</h2>
@@ -322,12 +342,12 @@ export default async function BlogPostPage({ params }) {
               {relatedPosts.map((p) => (
                 <li key={p.slug}>
                   <Link href={p.href ?? `/blog/${p.slug}`} className="group flex flex-col gap-1 py-4">
-                    <span className="font-mono text-eyebrow uppercase tracking-[0.14em] text-accent">
+                    <p className="font-mono text-eyebrow uppercase tracking-[0.14em] text-accent">
                       {p.category}
-                    </span>
-                    <span className="font-display text-h4 text-text-strong underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-accent">
+                    </p>{' '}
+                    <p className="font-display text-h4 text-text-strong underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-accent">
                       {p.title}
-                    </span>
+                    </p>
                   </Link>
                 </li>
               ))}

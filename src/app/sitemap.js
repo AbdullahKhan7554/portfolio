@@ -66,7 +66,7 @@ export default function sitemap() {
     .filter((p) => !p.href)
     .map((p) => ({
       url: `${siteConfig.url}/blog/${p.slug}`,
-      lastModified: p.date ? new Date(p.date) : now,
+      lastModified: p.updatedAt || p.date ? new Date(p.updatedAt ?? p.date) : now,
       changeFrequency: 'monthly',
       priority: 0.6,
     }));

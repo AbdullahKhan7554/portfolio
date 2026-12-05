@@ -7,9 +7,9 @@ import { breadcrumbSchema, jsonLd } from '@/lib/schema';
 import { getPageHero } from '@/content/pageHeroes';
 
 export const metadata = buildMetadata({
-  title: 'Insights',
+  absoluteTitle: 'Blog: Web, SEO & AI Automation Guides | Avenix Studio',
   description:
-    'Practical insights on web performance, conversion, SEO, and modern web development from Avenix Studio.',
+    'Practical guides for Pakistani businesses on websites, SEO, Meta ads and AI automation: costs, how-tos and what to fix first. Read before you hire anyone.',
   path: '/blog',
 });
 

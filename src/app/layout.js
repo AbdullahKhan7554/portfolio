@@ -18,6 +18,7 @@ import { Footer } from '@/components/shell/Footer';
 import { PublicOnly } from '@/components/shell/PublicOnly';
 import {
   STREET_ADDRESS,
+  POSTAL_CODE,
   GBP_MAPS_URL,
   HAS_STREET_ADDRESS,
   HAS_GBP_MAPS_URL,
@@ -44,6 +45,7 @@ const LOCAL_BUSINESS_GRAPH = {
         '@type': 'PostalAddress',
         ...(HAS_STREET_ADDRESS && { streetAddress: STREET_ADDRESS }),
         addressLocality: 'Lahore',
+        postalCode: POSTAL_CODE,
         addressRegion: 'Punjab',
         addressCountry: 'PK',
       },

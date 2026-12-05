@@ -132,34 +132,6 @@ export const caseStudies = [
     tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
   },
   {
-    slug: 'gym-website',
-    /** Which /services/<slug> page this build belongs under. */
-    service: 'web-development',
-    title: 'Gym Website',
-    client: 'Fitness Business',
-    type: 'fitness',
-    niche: 'Gym & Fitness',
-    year: '2023',
-    liveUrl: 'https://gym-website-psi-lemon.vercel.app',
-    isLive: true,
-    featured: false,
-    image: '/images/work/gym.png',
-    summary:
-      'A repeatable, lead-focused gym layout. The same conversion structure, proven to carry across fitness clients.',
-    problem:
-      'A fitness business needed a clean, conversion-oriented layout covering programs and memberships without bespoke overhead.',
-    solution: [
-      'Programs and membership sections with a clear hierarchy',
-      'Lead-focused structure repeatable across gym clients',
-      'Performance-first Next.js build',
-    ],
-    results: [
-      { value: 100, suffix: '%', label: 'Reusable template' },
-      { value: 0, prefix: '<', suffix: 's CLS', label: 'Layout stability' },
-    ],
-    tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-  },
-  {
     slug: 'builtu-gym',
     /** Which /services/<slug> page this build belongs under. */
     service: 'web-development',
@@ -434,7 +406,7 @@ export const caseStudies = [
     title: 'Electronics Store Website',
     client: 'Multi Electronics',
     type: 'ecommerce',
-    niche: 'Electronics',
+    niche: 'E-commerce',
     year: '2025',
     liveUrl: 'https://electronics-flame.vercel.app',
     isLive: true,

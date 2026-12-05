@@ -51,6 +51,14 @@
  *   the target's own data in app/blog/[slug]/page.js, so nothing is restated
  *   here. Only list a page the post's topic genuinely leads to.
  *
+ * `seoTitle: '<title>'`
+ *   Optional. Used verbatim as the <title> (no brand suffix) when the H1 is
+ *   too long for one. `title` stays the H1, card title and schema headline.
+ *
+ * `updatedAt: 'YYYY-MM-DD'`
+ *   Last substantive edit. Shown as "Updated <date>" under the title and used
+ *   as dateModified in the BlogPosting schema; falls back to `date`.
+ *
  * ON NUMBERS IN THESE POSTS
  * Two of them answer cost questions. This repo holds no verified Pakistani
  * price data and `policy.quotePricesAllowed` is false, so they explain what
@@ -67,6 +75,7 @@ export const posts = [
       'The complete 2026 guide to website development in Pakistan — costs, types, process, and how to choose the right developer for clinics, gyms, law firms & more.',
     category: 'Web Development',
     date: '2026-01-20',
+    updatedAt: '2026-12-05',
     readingTime: '28 min read',
     cover: {
       src: '/blogs/website-development-pakistan.webp',
@@ -81,6 +90,7 @@ export const posts = [
       'Why website speed is important for business: slow pages waste ad spend, lose mobile visitors and rank lower. See what to measure and which fixes pay first.',
     category: 'Performance',
     date: '2026-06-10',
+    updatedAt: '2026-12-05',
     readingTime: '7 min read',
     cover: {
       src: '/blogs/why-your-business-website-needs-to-be-fast.webp',
@@ -257,6 +267,7 @@ export const posts = [
       'WhatsApp lead generation for small business works when one tap starts the chat. Set up buttons, prefilled messages and replies that turn chats into sales.',
     category: 'Conversion',
     date: '2026-05-22',
+    updatedAt: '2026-12-05',
     readingTime: '7 min read',
     cover: {
       src: '/blogs/whatsapp-first-lead-capture-for-local-business.webp',
@@ -437,6 +448,7 @@ export const posts = [
       'Mobile app development cost in Pakistan depends on scope, not a price list. See what drives a quote, the four app tiers, and the hidden costs to ask about.',
     category: 'Mobile Apps',
     date: '2026-09-18',
+    updatedAt: '2026-12-05',
     readingTime: '8 min read',
     service: 'mobile-app-development',
     content: [
@@ -605,6 +617,7 @@ export const posts = [
       'React Native vs Flutter, which is better for your business app? Neither wins outright. See the four questions that settle it and when each is the right call.',
     category: 'Mobile Apps',
     date: '2026-09-18',
+    updatedAt: '2026-12-05',
     readingTime: '8 min read',
     service: 'mobile-app-development',
     content: [
@@ -727,10 +740,10 @@ export const posts = [
       },
       {
         type: 'p-link',
-        before: 'We build in both and pick per project, not by habit, so the recommendation comes during scoping with the trade-off explained. Our ',
+        before: 'We build in both and pick per project, not by habit, so the recommendation comes during scoping with the trade-off explained. As a ',
         href: '/services/mobile-app-development',
-        anchor: 'mobile app development service',
-        after: ' covers how that decision gets made alongside the rest of the build.',
+        anchor: 'mobile app development company in Lahore',
+        after: ', we make that decision alongside the rest of the build.',
       },
       {
         type: 'p-link',
@@ -776,6 +789,7 @@ export const posts = [
       'Custom software development cost in Pakistan is set by scope, not a menu. Learn the four factors that move a quote, the tiers, and how to compare proposals.',
     category: 'Software Development',
     date: '2026-09-18',
+    updatedAt: '2026-12-05',
     readingTime: '8 min read',
     service: 'software-development',
     content: [
@@ -934,6 +948,7 @@ export const posts = [
       'Custom software vs off-the-shelf software: start with off-the-shelf and build only when you hit one of five clear signals. Here is how to decide well.',
     category: 'Software Development',
     date: '2026-09-18',
+    updatedAt: '2026-12-05',
     readingTime: '7 min read',
     service: 'software-development',
     content: [
@@ -1106,17 +1121,24 @@ export const posts = [
   {
     slug: 'what-is-ai-automation-small-business-examples',
     related: ['n8n-vs-make-vs-zapier', 'do-you-need-an-ai-chatbot'],
-    title: '5 AI Automation Examples for Small Business',
+    title: 'AI Automation for Small Business: 5 Real Examples (2026)',
+    seoTitle: 'AI Automation for Small Business: 5 Real Examples',
     excerpt:
-      'Five AI automation examples for small business: enquiries, follow-ups, paperwork, FAQs and bookings. What each does, what it costs to run, and where to start.',
+      '5 real AI automation examples for small business in Pakistan, from WhatsApp enquiries to invoices, plus what they cost to run. See which to automate first.',
     category: 'AI Automation',
     date: '2026-09-18',
+    updatedAt: '2026-12-05',
     readingTime: '8 min read',
     service: 'ai-automation',
     content: [
       {
         type: 'p',
         text: 'The most useful AI automation examples for small business are ordinary ones: sorting enquiries, chasing quotes, entering invoices, answering repeat questions and managing bookings. Each takes a task your team does by hand every day and has software do it, with a person stepping in only where judgement is needed.',
+      },
+      { type: 'h2', text: 'What is AI business automation?' },
+      {
+        type: 'p',
+        text: 'AI business automation is software that completes a repeatable business task from start to finish, such as sorting enquiries, entering invoices or confirming bookings. An AI model handles the steps that need judgement, like reading free text or a photographed document, and anything uncertain goes to a person.',
       },
       {
         type: 'p',
@@ -1125,6 +1147,19 @@ export const posts = [
       {
         type: 'p',
         text: 'That distinction matters because it changes what can be automated. Classic automation needs every input to arrive in a predictable format. AI automation copes with a customer writing "do you open Sunday?" in three different ways, or an invoice arriving as a photograph. The examples below are ordinary small-business work, not futuristic ones.',
+      },
+      { type: 'h2', text: 'AI business automation vs regular automation' },
+      {
+        type: 'table',
+        caption: 'How the two approaches differ',
+        head: ['', 'Regular automation', 'AI business automation'],
+        rows: [
+          ['Input it handles', 'Fixed formats: form fields, set keywords', 'Messy input: free text, mixed languages, scanned or photographed documents'],
+          ['How it decides', 'Rules written in advance', 'A model interprets the input, with rules around it'],
+          ['When input is unexpected', 'Fails or skips the item', 'Makes a best guess, or flags it for a person'],
+          ['Typical task', 'Send a reminder at a set time', 'Read a reply like "can we do Thursday after 4" and reschedule'],
+          ['Best for', 'Predictable, high-volume steps', 'Steps that need someone to read and understand'],
+        ],
       },
       { type: 'h2', text: 'Example one: enquiries that sort themselves' },
       {
@@ -1255,6 +1290,11 @@ export const posts = [
           'It depends entirely on volume. If a task happens a handful of times a month, automating it will cost more than it saves. If it happens many times a day, the case is usually straightforward. The honest test is counting how often the task actually occurs before committing to anything.',
       },
       {
+        question: 'What can AI automate in a small business?',
+        answer:
+          'The repetitive work that moves information between places: sorting enquiries from WhatsApp, forms and email, chasing unanswered quotes, entering supplier invoices and receipts, answering common questions, and sending booking reminders and reschedules. Anything with legal, financial or customer-relationship weight should keep a person in the loop.',
+      },
+      {
         question: 'Do I need to replace my current software to use AI automation?',
         answer:
           'No, and you generally should not. Automations connect the tools you already use through their APIs: your CRM, inbox, spreadsheets, accounting software and WhatsApp. Replacing working systems in order to automate is usually a sign the scope has grown beyond the problem.',
@@ -1279,6 +1319,7 @@ export const posts = [
       'An honest n8n vs Make vs Zapier comparison for small businesses: pricing models, data control, complexity and upkeep, and the five questions that decide it.',
     category: 'AI Automation',
     date: '2026-09-18',
+    updatedAt: '2026-12-05',
     readingTime: '7 min read',
     service: 'ai-automation',
     content: [
@@ -1444,6 +1485,7 @@ export const posts = [
       'Does my business need an AI chatbot? Usually not, unless you lose enquiries after hours or answer the same questions all day. Run this two-week test first.',
     category: 'AI Automation',
     date: '2026-09-18',
+    updatedAt: '2026-12-05',
     readingTime: '7 min read',
     service: 'ai-automation',
     content: [
@@ -1603,6 +1645,7 @@ export const posts = [
       'How to choose a software house in Lahore: ask for a named team, a written scope, code ownership in the contract and a reference you can call. Get the checklist.',
     category: 'Software Development',
     date: '2026-09-18',
+    updatedAt: '2026-12-05',
     readingTime: '7 min read',
     service: 'software-development',
     content: [
@@ -1785,6 +1828,7 @@ export const posts = [
       'Local SEO for small business in Pakistan starts with a verified Google Business Profile and matching contact details. The steps, in order, and what to skip.',
     category: 'SEO',
     date: '2026-09-18',
+    updatedAt: '2026-12-05',
     readingTime: '8 min read',
     service: 'seo',
     content: [
@@ -1953,6 +1997,7 @@ export const posts = [
       'High impressions but no clicks in Search Console? Learn whether you have a ranking problem or a title problem, how to tell them apart, and what to fix first.',
     category: 'SEO',
     date: '2026-09-18',
+    updatedAt: '2026-12-05',
     readingTime: '7 min read',
     service: 'seo',
     content: [
@@ -2057,6 +2102,26 @@ export const posts = [
         type: 'p',
         text: 'You cannot opt out of that, but you can respond to it. Structure content so your answer is the one being quoted: direct question-and-answer formatting, clear headings, valid structured data. And prioritise queries with commercial intent, where someone searching for a service in their city still has to click through to decide who to contact.',
       },
+      { type: 'h2', text: 'Why do my ads have impressions but no clicks?' },
+      {
+        type: 'p',
+        text: 'If the impressions come from paid ads rather than organic search, the causes are different. Lots of impressions but no clicks on an ad usually means it is being shown to the wrong people, or to the right people with nothing that makes them stop.',
+      },
+      {
+        type: 'p',
+        text: 'On Google Ads, check the search terms report. Broad match can show your ad on searches that only sound related, so add those as negative keywords and tighten your match types. If your ad sits below competitors, low ad rank also costs clicks, and better relevance and a stronger landing page help as much as a higher bid.',
+      },
+      {
+        type: 'p',
+        text: 'On Meta ads, check the campaign objective. An awareness or reach objective is optimised to show the ad, not to get clicks, so many impressions with few clicks may be exactly what it was set up to do. If the objective is right, look at the creative and audience: the image or opening seconds of video must stop the scroll for people who need what you sell.',
+      },
+      {
+        type: 'p-link',
+        before: 'If your ad budget is buying views but not enquiries, our ',
+        href: '/services/meta-ads',
+        anchor: 'Meta ads management service',
+        after: ' starts by auditing the objective, audience and creative before any more is spent.',
+      },
       { type: 'h2', text: 'How to fix high impressions and no clicks, in order' },
       {
         type: 'ul',
@@ -2118,6 +2183,16 @@ export const posts = [
         question: 'Why do I have high impressions but no clicks on a new website?',
         answer:
           'New pages often start ranking low for many loosely related searches while Google works out what they are about. That produces impressions at positions twenty, forty or lower, where nobody clicks. It is normal. Watch whether average position improves over the following months, and make sure each page is clearly about one specific topic.',
+      },
+      {
+        question: 'Why is my website not getting clicks?',
+        answer:
+          'Usually because it ranks too low to be seen, or it is seen but the title and description give no reason to click. Check average position in Search Console first. Below the top ten, work on the page and its authority. On page one, rewrite the title and description to match what the searcher wants.',
+      },
+      {
+        question: 'Why do my Facebook or Google ads get impressions but no clicks?',
+        answer:
+          'On Meta, an awareness or reach objective is built to show the ad, not to win clicks, so check the objective before anything else. On Google Ads, review the search terms report and add negative keywords for irrelevant searches. In both cases, weak creative or a poorly matched audience is the next thing to fix.',
       },
     ],
   },
@@ -2329,6 +2404,230 @@ export const posts = [
         question: 'Will automation replace my staff?',
         answer:
           'In most small and medium businesses, no. Automation takes over the repetitive part of a role, such as retyping, chasing and copying between tools, so your staff can spend that time on customers and decisions. Anything involving money, complaints or judgement should still pass through a person, with the automation preparing the work.',
+      },
+    ],
+  },
+  {
+    slug: 'website-development-cost-pakistan',
+    related: [
+      'website-development-pakistan',
+      'why-your-business-website-needs-to-be-fast',
+      'how-to-hire-a-software-house-in-lahore',
+    ],
+    title: 'Website Development Cost in Pakistan (2026 Prices)',
+    seoTitle: 'Website Development Cost in Pakistan (2026 Prices)',
+    excerpt:
+      'Website development cost in Pakistan in 2026: PKR price ranges by site type, yearly domain and hosting costs, and who to hire. See what your site should cost.',
+    category: 'Web Development',
+    date: '2026-12-05',
+    readingTime: '8 min read',
+    service: 'web-development',
+    // TODO(cover): no cover art yet. When one is added, its alt text must
+    // contain "website development cost in Pakistan" (docs/blog-seo-rules.md §10).
+    content: [
+      {
+        type: 'p',
+        text: 'Website development cost in Pakistan in 2026 is typically PKR 80,000 to 300,000 for a professional business website, PKR 150,000 to 800,000 for an e-commerce store, and PKR 500,000 or more for a custom web application. Scope, design and features decide where in that range your project lands.',
+      },
+      {
+        type: 'p',
+        text: 'This guide is for business owners in Lahore and across Pakistan who are about to pay for a website and want to know whether the web development price in Pakistan they have been quoted is fair. It covers the price by website type, what pushes a number up or down, the yearly costs that arrive after launch, and how to get a quote you can actually compare.',
+      },
+      {
+        type: 'p-link',
+        before: 'The ranges below come from our full ',
+        href: '/website-development-pakistan',
+        anchor: 'guide to website development in Pakistan',
+        after: ', which also covers website types, the build process and how to choose a developer.',
+      },
+      { type: 'h2', text: 'Website development price in Pakistan by website type' },
+      {
+        type: 'p',
+        text: 'The biggest single factor in the website development price in Pakistan is what kind of website you need. A brochure site for a clinic and an online shop with hundreds of products are different projects, even if both are called "a website".',
+      },
+      {
+        type: 'table',
+        caption: 'Typical website development cost in Pakistan, 2026',
+        head: ['Website type', 'Typical price (PKR)', 'What you usually get'],
+        rows: [
+          ['Basic business site', '80,000 – 300,000', 'Home, services, about and contact pages, mobile-first design, a contact form and WhatsApp button'],
+          // TODO(pricing): no PKR range for a CMS / admin-panel business site
+          // exists in /website-development-pakistan or any post. Replace
+          // "Quoted per project" once a real figure is signed off. Do not estimate.
+          ['Business site with CMS or admin panel', 'Quoted per project', 'Everything in a basic site, plus a panel where your team edits pages, posts or listings without a developer'],
+          ['E-commerce store', '150,000 – 800,000', 'Product catalogue, cart, checkout, order management, payment and cash-on-delivery options'],
+          ['Custom web application', '500,000 – 3,000,000+', 'Logins, dashboards, bookings, portals or business logic built for one company'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'A single landing page for one campaign or one service can cost less, from around PKR 20,000 to 100,000. Treat a quote far below the bottom of a range with caution. It usually means something on the "what is included" list, such as design, content, SEO or support, has quietly been left out.',
+      },
+      { type: 'h2', text: 'What changes website development cost in Pakistan' },
+      {
+        type: 'p',
+        text: 'Two quotes for "a business website" can be several times apart because they describe different work. These are the factors that move the number most.',
+      },
+      { type: 'h3', text: 'Number of pages' },
+      {
+        type: 'p',
+        text: 'Every page has to be planned, designed, written and built. A five-page site and a thirty-page site with separate pages for each service and each city are not the same job, even with the same design.',
+      },
+      { type: 'h3', text: 'Custom design or a template' },
+      {
+        type: 'p',
+        text: 'A template is fast and cheap but looks like many other sites and often carries code you do not need. A custom design takes longer because it is built around your customers and your brand, which is why it costs more.',
+      },
+      { type: 'h3', text: 'CMS or admin panel' },
+      {
+        type: 'p',
+        text: 'If your team needs to add blog posts, update prices or change listings without calling a developer, the site needs a content management system or a custom admin panel. That is extra engineering, and it is worth paying for only if someone will actually use it.',
+      },
+      { type: 'h3', text: 'E-commerce features' },
+      {
+        type: 'p',
+        text: 'An online shop needs a catalogue, cart, checkout, order handling and payments. In Pakistan it often also needs cash-on-delivery, courier integration and order confirmation on WhatsApp. Each of these adds work and testing.',
+      },
+      { type: 'h3', text: 'Integrations' },
+      {
+        type: 'p',
+        text: 'Connecting the website to a CRM, an accounting tool, a booking system, a payment gateway or the WhatsApp Business Platform adds cost, because each connection has to be built, tested and kept working when the other service changes.',
+      },
+      { type: 'h3', text: 'SEO and speed' },
+      {
+        type: 'p',
+        text: 'A site built to rank has clean headings, metadata, structured data and fast load times from the start. Some quotes include this, others sell it later as an add-on. Always ask which one you are getting.',
+      },
+      {
+        type: 'p-link',
+        before: 'Speed matters more than most owners expect, especially on mobile data. Our guide on ',
+        href: '/blog/why-your-business-website-needs-to-be-fast',
+        anchor: 'why website speed is important for business',
+        after: ' explains what slow pages cost you in ads, rankings and enquiries.',
+      },
+      { type: 'h3', text: 'Content and copywriting' },
+      {
+        type: 'p',
+        text: 'Someone has to write the words and supply the photos. If you provide them, the price is lower. If the developer writes the copy, takes care of SEO wording and sources images, the price is higher, and the site is usually better for it.',
+      },
+      { type: 'h2', text: 'Hidden yearly costs after launch' },
+      {
+        type: 'p',
+        text: 'The build is only part of website development cost in Pakistan. It is a one-off payment, but a website also has running costs every year. Ask for these in writing before you sign, so the second year does not come as a surprise.',
+      },
+      {
+        type: 'table',
+        caption: 'Yearly website running costs in Pakistan',
+        head: ['Cost', 'What it is', 'Typical yearly cost (PKR)'],
+        rows: [
+          ['Domain name', 'Your web address, such as .com or .pk', '1,000 – 6,000'],
+          ['Hosting', 'Where the website lives', '5,000 – 50,000'],
+          ['SSL certificate', 'The padlock and https', '0 – 3,000 (often free)'],
+          ['Maintenance', 'Updates, fixes, backups and security', '60,000 – 300,000'],
+          ['Professional email', 'you@yourbusiness.com', '5,000 – 30,000'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Domain and hosting together usually come to PKR 8,000 to 56,000 a year. Maintenance is optional, but a site that nobody updates slowly becomes slow and insecure. Make sure the domain and hosting accounts are registered in your name, not the developer’s.',
+      },
+      {
+        type: 'p-link',
+        before: 'A .com costs roughly PKR 3,000 to 6,000 a year. A .pk or .com.pk is registered through ',
+        href: 'https://pknic.net.pk',
+        anchor: 'PKNIC, the official .pk domain registry',
+        after: ', costs about the same, and signals a clearly Pakistani business. Both work fine for SEO.',
+      },
+      { type: 'h2', text: 'Freelancer vs software house vs agency' },
+      {
+        type: 'p',
+        text: 'Who builds the site changes the web development price in Pakistan as much as what you build. Each option suits a different kind of project.',
+      },
+      { type: 'h3', text: 'Freelancer' },
+      {
+        type: 'p',
+        text: 'A junior freelancer typically charges PKR 25,000 to 120,000, and an experienced one PKR 100,000 to 350,000. You get direct contact and a lower price. The risk is that one person handles design, code, SEO and support, and if they get busy or move on, your site has no one behind it.',
+      },
+      { type: 'h3', text: 'Software house' },
+      // TODO(pricing): no PKR range for software houses exists in the guide or
+      // any post. Add one only once a real figure is signed off.
+      {
+        type: 'p',
+        text: 'A software house has developers, designers and project managers, so it can take on larger builds and web applications and keep supporting them. Prices vary widely with team size. Check who will actually build your project, and whether you will deal with that person or only with a sales contact.',
+      },
+      {
+        type: 'p-link',
+        before: 'If you are comparing firms, our guide on ',
+        href: '/blog/how-to-hire-a-software-house-in-lahore',
+        anchor: 'how to hire a software house in Lahore',
+        after: ' lists the questions that separate a serious team from a risky one.',
+      },
+      { type: 'h3', text: 'Agency' },
+      {
+        type: 'p',
+        text: 'A full agency typically charges PKR 200,000 to 800,000 for a website. You get a complete team covering strategy, design, development and often marketing. Part of the price pays for overhead, so ask who does the hands-on work and how much senior attention your project will get.',
+      },
+      { type: 'h2', text: 'How to get an accurate website development quote in Pakistan' },
+      {
+        type: 'p',
+        text: 'The fastest way to pin down your real website development cost in Pakistan is a clear brief, because a quote is only as accurate as the brief behind it. Send every developer the same information, and you can compare the answers fairly.',
+      },
+      {
+        type: 'ul',
+        items: [
+          'The goal of the site: enquiries, sales, bookings or credibility.',
+          'A list of the pages you need, even a rough one.',
+          'Features: contact form, WhatsApp, booking, payments, login, blog, admin panel.',
+          'Who supplies the text and photos, you or the developer.',
+          'Any tools the site must connect to, such as a CRM, courier or payment gateway.',
+          'Two or three websites you like, and what you like about them.',
+          'Your deadline, and why that date matters.',
+          'Ask for the quote to list design, development, SEO, content, hosting and support as separate lines.',
+          'Ask for a fixed price, the number of revisions, and what happens if scope changes.',
+          'Confirm in writing that you will own the code, domain and hosting accounts.',
+        ],
+      },
+      {
+        type: 'p-link',
+        before: 'If you want a fixed, itemised quote built from a brief like this, our ',
+        href: '/services/web-development',
+        anchor: 'web development service in Lahore',
+        after: ' starts by agreeing the page list and features, then quotes against exactly that.',
+      },
+      { type: 'h2', text: 'Get a quote for your website' },
+      {
+        type: 'p-link',
+        before: 'Tell us what your website needs to do and we will reply with a clear scope and a fixed price, so you know your website development cost in Pakistan before any work starts. ',
+        href: '/contact',
+        anchor: 'Request your website quote',
+        after: '.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does a website cost in Pakistan in 2026?',
+        answer:
+          'A professional business website in Pakistan usually costs PKR 80,000 to 300,000. An e-commerce store is typically PKR 150,000 to 800,000, and a custom web application starts around PKR 500,000. A simple landing page can cost from PKR 20,000 to 100,000. Your final price depends on pages, design, features and who builds it.',
+      },
+      {
+        question: 'Why does website development cost in Pakistan vary so much?',
+        answer:
+          'Because quotes describe different work. One may be a template with your logo, another a custom design with SEO, written content, integrations and support. The number of pages, e-commerce features, admin panels and the experience of the builder all change the price. Compare what each quote includes, not just the total.',
+      },
+      {
+        question: 'What yearly costs come after a website is built?',
+        answer:
+          'Expect a domain at PKR 1,000 to 6,000 a year and hosting at PKR 5,000 to 50,000. An SSL certificate is often free. Maintenance, covering updates, backups and security, typically runs PKR 60,000 to 300,000 a year, and professional email adds PKR 5,000 to 30,000. Get these costs in writing upfront.',
+      },
+      {
+        question: 'Is a freelancer cheaper than a software house or agency?',
+        answer:
+          'Usually, yes. A junior freelancer typically charges PKR 25,000 to 120,000 and an experienced one PKR 100,000 to 350,000, while agencies often charge PKR 200,000 to 800,000. The lower price comes with more risk, because one person handles everything. For a site that brings in leads, reliability and support matter as much as price.',
+      },
+      {
+        question: 'Can I get a fixed price for website development in Pakistan?',
+        answer:
+          'Yes, and you should ask for one. A serious developer agrees the page list and features first, then gives a written fixed price that changes only if the scope changes. Make sure the quote lists design, development, SEO, content and support separately, and states who owns the code and accounts.',
       },
     ],
   },

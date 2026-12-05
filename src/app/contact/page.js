@@ -4,6 +4,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { siteConfig, DISPLAY_EMAIL } from '@/config/site';
+import { FULL_ADDRESS } from '@/config/localBusiness';
 import { buildMetadata } from '@/lib/seo';
 import { breadcrumbSchema, contactPageSchema, jsonLd } from '@/lib/schema';
 
@@ -45,7 +46,7 @@ const channels = [
   {
     id: 'location',
     Icon: MapPin,
-    label: `${siteConfig.contact.location} · ${siteConfig.contact.timezone}`,
+    label: FULL_ADDRESS,
   },
 ].filter((c) => Boolean(c.label));
 

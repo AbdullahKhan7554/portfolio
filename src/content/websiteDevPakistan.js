@@ -22,7 +22,7 @@ export const wdpMeta = {
   path: '/website-development-pakistan',
   author: 'Abdullah Khan',
   datePublished: '2026-01-20',
-  dateModified: '2026-01-20',
+  dateModified: '2026-12-05',
   readingTime: '28 min read',
 };
 
@@ -212,6 +212,13 @@ export const wdpBlocks = [
     type: 'p',
     text:
       '*USD at an approximate 2026 rate of ~PKR 278/USD; rates fluctuate, so treat conversions as indicative. If a quote sits far below the bottom of a range, that is not a bargain. It is a signal that something on the "what is included" list is being left out.',
+  },
+  {
+    type: 'p-link',
+    before: 'For a line-by-line breakdown of each tier, the yearly running costs and how to get an accurate quote, read our guide to ',
+    href: '/blog/website-development-cost-pakistan',
+    anchor: 'website development cost in Pakistan',
+    after: '.',
   },
   { type: 'h3', text: 'What Affects the Price' },
   {

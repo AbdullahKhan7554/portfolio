@@ -21,7 +21,7 @@ import { getPageHero } from '@/content/pageHeroes';
  * services have to come before the brand, not after it.
  */
 export const metadata = buildMetadata({
-  absoluteTitle: 'Web, Software, AI & SEO Services in Lahore | Avenix Studio',
+  absoluteTitle: 'Web, App, SEO & Meta Ads Services in Lahore | Avenix Studio',
   /*
    * GSC 90d: /services took 157 impressions at position 7.50 and ZERO clicks,
    * while / converted 11.44% at a near-identical position 6.44. The snippet was
@@ -36,6 +36,9 @@ export const metadata = buildMetadata({
     'Custom software, AI automation, mobile app and SEO services from Avenix Studio, Lahore. Every engagement is scoped to an outcome, with a fixed quote up front.',
   path: '/services',
 });
+
+const INTRO_LINK =
+  'text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent';
 
 /** Dark image hero — see the note in app/about/page.js. #0A0A0B = --obsidian-950. */
 export const viewport = { themeColor: '#0A0A0B' };
@@ -66,6 +69,43 @@ export default function ServicesPage() {
           { name: 'Services', path: '/services' },
         ]}
       />
+
+      {/*
+        KEYWORD INTRO. One short paragraph under the hero naming every service
+        with the city/country phrase its own page targets, each linked to that
+        page. Sits outside the dark photo hero so the links keep AA contrast.
+      */}
+      <div className="container-page pt-12">
+        <p className="measure text-body text-text">
+          Avenix Studio is a digital agency based in Lahore, Pakistan, and each of our services
+          has its own page. As a{' '}
+          <Link href="/services/web-development" className={INTRO_LINK}>
+            web development company in Lahore
+          </Link>
+          , we build fast, custom websites and web apps on Next.js. As a{' '}
+          <Link href="/services/software-development" className={INTRO_LINK}>
+            software development company in Lahore
+          </Link>
+          , we build the portals, dashboards and internal tools a business runs on. Our{' '}
+          <Link href="/services/mobile-app-development" className={INTRO_LINK}>
+            mobile app development company in Lahore
+          </Link>{' '}
+          team ships Android and iOS apps from one codebase. As an{' '}
+          <Link href="/services/seo" className={INTRO_LINK}>
+            SEO agency in Lahore
+          </Link>
+          , we fix technical issues and build the pages that win local searches. As a{' '}
+          <Link href="/services/meta-ads" className={INTRO_LINK}>
+            Meta ads agency in Lahore
+          </Link>
+          , we run Facebook and Instagram campaigns aimed at enquiries, not just reach. And as an{' '}
+          <Link href="/services/ai-automation" className={INTRO_LINK}>
+            AI automation agency in Pakistan
+          </Link>
+          , we automate repetitive work like sorting enquiries, chasing follow-ups and entering
+          data. Every engagement starts with a clear scope and a fixed quote.
+        </p>
+      </div>
 
       <Services />
 

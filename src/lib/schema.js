@@ -1,4 +1,5 @@
 import { siteConfig, organizationSchemaData, DISPLAY_EMAIL } from '@/config/site';
+import { STREET_ADDRESS, POSTAL_CODE } from '@/config/localBusiness';
 import { services } from '@/data/services';
 import {
   founderBio,
@@ -55,7 +56,9 @@ export function organizationSchema() {
     areaServed: organizationSchemaData.areaServed,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: STREET_ADDRESS,
       addressLocality: organizationSchemaData.address.locality,
+      postalCode: POSTAL_CODE,
       addressRegion: organizationSchemaData.address.region,
       addressCountry: organizationSchemaData.address.country,
     },
@@ -162,7 +165,9 @@ export function professionalServiceSchema() {
     founder: { '@type': 'Person', '@id': FOUNDER_ID, name: siteConfig.brand.founder },
     address: {
       '@type': 'PostalAddress',
+      streetAddress: STREET_ADDRESS,
       addressLocality: siteConfig.contact.address.locality,
+      postalCode: POSTAL_CODE,
       addressRegion: siteConfig.contact.address.region,
       addressCountry: siteConfig.contact.address.country,
     },
@@ -233,7 +238,9 @@ export function serviceSchema({ name, description, path, serviceType, areaServed
       url: siteConfig.url,
       address: {
         '@type': 'PostalAddress',
+        streetAddress: STREET_ADDRESS,
         addressLocality: siteConfig.contact.address.locality,
+        postalCode: POSTAL_CODE,
         addressRegion: siteConfig.contact.address.region,
         addressCountry: siteConfig.contact.address.country,
       },

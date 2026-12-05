@@ -48,6 +48,13 @@ const nextConfig = {
     if (dev) config.cache = false;
     return config;
   },
+  async redirects() {
+    return [
+      // The old "Gym Website" entry was an unbranded template of the same
+      // gym build as XTREME Fitness; its traffic goes to the real case study.
+      { source: '/work/gym-website', destination: '/work/xtreme-fitness', statusCode: 301 },
+    ];
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

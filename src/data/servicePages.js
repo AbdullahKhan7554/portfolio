@@ -172,6 +172,7 @@ export const servicePages = [
     ],
     related: ['software-development', 'seo', 'mobile-app-development'],
     reading: [
+      'website-development-cost-pakistan',
       'website-development-pakistan',
       'why-your-business-website-needs-to-be-fast',
       'whatsapp-first-lead-capture-for-local-business',
@@ -567,12 +568,12 @@ export const servicePages = [
     ],
     caseStudies: {
       /**
-       * HONEST DISCLOSURE, NOT A HEDGE. There is no AI-automation case study in
-       * caseStudies.js, so none is implied. The linked builds are real platform
-       * work by the same team, labelled as exactly that.
+       * Empty on purpose: there is no AI-automation case study in
+       * caseStudies.js, and unrelated builds are not shown in its place.
+       * ServiceDetail skips the "Related work" section when this is empty.
+       * Add a slug here once a real automation case study is published.
        */
-      note: 'We have not published an AI automation case study yet. These are recent platform builds by the same team, and the kind of systems these automations get wired into.',
-      slugs: ['seven-guys', 'electronics-store'],
+      slugs: [],
     },
     faqs: [
       {
@@ -722,7 +723,7 @@ export const servicePages = [
     ],
     sections: [
       {
-        heading: 'Android and iOS app development in Lahore',
+        heading: 'Android and iOS app developers in Lahore',
         blocks: [
           {
             type: 'p',
@@ -775,11 +776,11 @@ export const servicePages = [
       // TODO(pricing): no approved PKR app price range exists. If one is signed
       // off, add it to this section. Do not estimate it.
       {
-        heading: 'What decides the cost of an app',
+        heading: 'Mobile app development cost in Lahore',
         blocks: [
           {
             type: 'p',
-            text: 'App cost is driven by a short list of things: how many screens and user roles there are, whether the app needs payments, maps, chat or offline support, whether a backend has to be built or one already exists, and how custom the design is. Two apps that sound similar in a sentence can be very different builds once those are written down, which is why we quote per project, as a fixed figure, after scoping.',
+            text: 'Whether you hire app developers in Lahore or elsewhere, app cost is driven by a short list of things: how many screens and user roles there are, whether the app needs payments, maps, chat or offline support, whether a backend has to be built or one already exists, and how custom the design is. Two apps that sound similar in a sentence can be very different builds once those are written down, which is why we quote per project, as a fixed figure, after scoping.',
           },
           {
             type: 'p-link',
