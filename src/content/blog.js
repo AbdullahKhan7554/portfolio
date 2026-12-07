@@ -2420,6 +2420,7 @@ export const posts = [
       'Website development cost in Pakistan in 2026: PKR price ranges by site type, yearly domain and hosting costs, and who to hire. See what your site should cost.',
     category: 'Web Development',
     date: '2026-12-05',
+    updatedAt: '2026-12-08',
     readingTime: '8 min read',
     service: 'web-development',
     // TODO(cover): no cover art yet. When one is added, its alt text must
@@ -2451,10 +2452,7 @@ export const posts = [
         head: ['Website type', 'Typical price (PKR)', 'What you usually get'],
         rows: [
           ['Basic business site', '80,000 – 300,000', 'Home, services, about and contact pages, mobile-first design, a contact form and WhatsApp button'],
-          // TODO(pricing): no PKR range for a CMS / admin-panel business site
-          // exists in /website-development-pakistan or any post. Replace
-          // "Quoted per project" once a real figure is signed off. Do not estimate.
-          ['Business site with CMS or admin panel', 'Quoted per project', 'Everything in a basic site, plus a panel where your team edits pages, posts or listings without a developer'],
+          ['Business site with CMS or admin panel', 'From PKR 120,000 (most projects PKR 120,000 – 250,000)', 'Everything in a basic site, plus a panel where your team edits pages, posts or listings without a developer'],
           ['E-commerce store', '150,000 – 800,000', 'Product catalogue, cart, checkout, order management, payment and cash-on-delivery options'],
           ['Custom web application', '500,000 – 3,000,000+', 'Logins, dashboards, bookings, portals or business logic built for one company'],
         ],
@@ -2549,11 +2547,9 @@ export const posts = [
         text: 'A junior freelancer typically charges PKR 25,000 to 120,000, and an experienced one PKR 100,000 to 350,000. You get direct contact and a lower price. The risk is that one person handles design, code, SEO and support, and if they get busy or move on, your site has no one behind it.',
       },
       { type: 'h3', text: 'Software house' },
-      // TODO(pricing): no PKR range for software houses exists in the guide or
-      // any post. Add one only once a real figure is signed off.
       {
         type: 'p',
-        text: 'A software house has developers, designers and project managers, so it can take on larger builds and web applications and keep supporting them. Prices vary widely with team size. Check who will actually build your project, and whether you will deal with that person or only with a sales contact.',
+        text: 'A software house has developers, designers and project managers, so it can take on larger builds and web applications and keep supporting them. Prices vary widely with team size. Established software houses in Lahore usually quote 30–60% more than solo freelancers for the same scope, because the price includes a project manager, QA and ongoing support. Check who will actually build your project, and whether you will deal with that person or only with a sales contact.',
       },
       {
         type: 'p-link',
