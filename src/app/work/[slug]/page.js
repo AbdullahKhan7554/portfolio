@@ -36,6 +36,10 @@ export async function generateMetadata({ params }) {
       : { title: study.title }),
     description: study.seoDescription || study.summary,
     path: `/work/${study.slug}`,
+    // Studies outside the indexed set (not on /work, not linked from a service
+    // page, not in the sitemap) still resolve by direct URL but are kept out of
+    // the index. Same source as sitemap.js, so the two cannot drift.
+    noIndex: !getIndexedCaseStudies().some((c) => c.slug === study.slug),
   });
 }
 
@@ -48,7 +52,9 @@ function articleSchema(study) {
     author: { '@type': 'Person', name: siteConfig.brand.founder },
     publisher: { '@type': 'Organization', name: siteConfig.brand.name },
     about: study.niche,
-    datePublished: study.year,
+    // Full ISO date: when the page went live. `year` is when the project was
+    // built, which is not the article's publication date.
+    datePublished: study.publishedAt,
   };
 }
 

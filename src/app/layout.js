@@ -16,50 +16,6 @@ import { CustomCursor } from '@/components/ui/CustomCursor';
 import { Header } from '@/components/shell/Header';
 import { Footer } from '@/components/shell/Footer';
 import { PublicOnly } from '@/components/shell/PublicOnly';
-import {
-  STREET_ADDRESS,
-  POSTAL_CODE,
-  GBP_MAPS_URL,
-  HAS_STREET_ADDRESS,
-  HAS_GBP_MAPS_URL,
-} from '@/config/localBusiness';
-
-/**
- * Local-business @graph. STREET_ADDRESS / GBP_MAPS_URL live in
- * src/config/localBusiness.js (shared with the footer). Same @ids as the
- * existing Organization / WebSite nodes so consumers merge, not duplicate.
- */
-const LOCAL_BUSINESS_GRAPH = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'ProfessionalService',
-      '@id': 'https://www.avenixstudios.com/#organization',
-      name: 'Avenix Studio',
-      alternateName: ['Avenix Studios'],
-      url: 'https://www.avenixstudios.com/',
-      logo: 'https://www.avenixstudios.com/logo.png',
-      telephone: '+923026234429',
-      email: 'contact@avenixstudios.com',
-      address: {
-        '@type': 'PostalAddress',
-        ...(HAS_STREET_ADDRESS && { streetAddress: STREET_ADDRESS }),
-        addressLocality: 'Lahore',
-        postalCode: POSTAL_CODE,
-        addressRegion: 'Punjab',
-        addressCountry: 'PK',
-      },
-      areaServed: ['Lahore', 'Pakistan'],
-      ...(HAS_GBP_MAPS_URL && { sameAs: [GBP_MAPS_URL] }),
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://www.avenixstudios.com/#website',
-      name: 'Avenix Studio',
-      url: 'https://www.avenixstudios.com/',
-    },
-  ],
-};
 
 /**
  * Runs BEFORE first paint: on every homepage load/refresh (motion allowed) it
@@ -130,7 +86,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="light" className={fontVariables} suppressHydrationWarning>
       <head>
-        <link rel="preload" as="image" href="/logo.png" fetchPriority="high" />
         <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
         <script
           type="application/ld+json"
@@ -143,10 +98,6 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLd(websiteSchema())}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={jsonLd(LOCAL_BUSINESS_GRAPH)}
         />
       </head>
       <body>

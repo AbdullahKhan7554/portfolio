@@ -13,7 +13,6 @@ import {
   wdpMeta,
   wdpBlocks,
   wdpFaqs,
-  wdpHowTo,
 } from '@/content/websiteDevPakistan';
 import { getPost } from '@/content/blog';
 
@@ -71,20 +70,6 @@ function articleSchema() {
       logo: { '@type': 'ImageObject', url: `${siteConfig.url}/logo.png` },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-  };
-}
-
-function howToSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: 'The Website Development Process',
-    step: wdpHowTo.map((s, i) => ({
-      '@type': 'HowToStep',
-      position: i + 1,
-      name: s.name,
-      text: s.text,
-    })),
   };
 }
 
@@ -200,10 +185,6 @@ export default function WebsiteDevelopmentPakistanPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd(articleSchema())}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLd(howToSchema())}
       />
       <script
         type="application/ld+json"

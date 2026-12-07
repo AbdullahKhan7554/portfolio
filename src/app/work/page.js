@@ -16,9 +16,12 @@ export const metadata = buildMetadata({
 /** Dark image hero — see the note in app/about/page.js. #0A0A0B = --obsidian-950. */
 export const viewport = { themeColor: '#0A0A0B' };
 
-export default async function WorkPage({ searchParams }) {
-  const params = await searchParams;
-  const type = params?.type || 'all';
+/**
+ * Static on purpose: the ?type filter is read client-side by WorkGallery, so
+ * this route prerenders and is served from the CDN instead of rendering per
+ * request (awaiting searchParams here used to make it fully dynamic).
+ */
+export default function WorkPage() {
   return (
     <main id="main">
       <script
@@ -46,7 +49,7 @@ export default async function WorkPage({ searchParams }) {
           the same one `Section` uses, so the rhythm matches every other section
           on the site rather than being a value invented here. */}
       <section className="container-page py-[clamp(var(--space-12),10vw,var(--space-24))]">
-        <WorkGallery initialType={type} />
+        <WorkGallery />
 
         {/* ALL CASE STUDIES — a plain server-rendered index of every case study
             in the sitemap. The gallery above is filterable, so with a ?type

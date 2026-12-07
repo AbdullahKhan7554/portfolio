@@ -205,11 +205,10 @@ export function ScrollStoryItem({
             fill
             sizes="(max-width: 1023px) 100vw, 45vw"
             className="object-cover"
-            // Only the first chapter is worth eager-loading; the rest arrive as
-            // the story is scrolled, per the spec's "avoid loading many huge
-            // images at once".
-            priority={index === 0}
-            loading={index === 0 ? undefined : 'lazy'}
+            // Lazy for every chapter, including the first: these panels sit
+            // below the fold (Services, Process), and a preload here competed
+            // with the hero image, the homepage's LCP element.
+            loading="lazy"
           />
         </MediaWrap>
       )}

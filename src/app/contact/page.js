@@ -50,9 +50,12 @@ const channels = [
   },
 ].filter((c) => Boolean(c.label));
 
-export default async function ContactPage({ searchParams }) {
-  const params = await searchParams;
-  const pkg = params?.package || '';
+/**
+ * Static on purpose: ?package is read client-side by ContactForm, so this
+ * route prerenders (awaiting searchParams here used to make it dynamic and
+ * uncacheable).
+ */
+export default function ContactPage() {
   return (
     <main id="main">
       <script
@@ -129,7 +132,7 @@ export default async function ContactPage({ searchParams }) {
           </Reveal>
 
           <Reveal>
-            <ContactForm defaultPackage={pkg} />
+            <ContactForm />
           </Reveal>
         </div>
       </section>

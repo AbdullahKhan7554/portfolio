@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
 import { Input, Textarea, Honeypot } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
@@ -21,13 +21,21 @@ export function ContactForm({ defaultPackage = '' }) {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | loading | success | fallback | error
   const [serverMsg, setServerMsg] = useState('');
+  // ?package=… (from pricing CTAs) is read after mount so the /contact route
+  // can stay static. An explicit prop still wins.
+  const [pkg, setPkg] = useState(defaultPackage);
+  useEffect(() => {
+    if (defaultPackage) return;
+    const fromUrl = new URLSearchParams(window.location.search).get('package');
+    if (fromUrl) setPkg(fromUrl);
+  }, [defaultPackage]);
 
   const update = (key) => (e) =>
     setValues((v) => ({ ...v, [key]: e.target.value }));
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const payload = { ...values, package: defaultPackage };
+    const payload = { ...values, package: pkg };
     const parsed = contactSchema.safeParse(payload);
     if (!parsed.success) {
       setErrors(fieldErrors(parsed.error));
@@ -43,8 +51,8 @@ export function ContactForm({ defaultPackage = '' }) {
       });
       if (res.ok) {
         setStatus('success');
-        trackEvent(AnalyticsEvent.CONTACT_SUBMIT, { package: defaultPackage || 'none' });
-        trackEvent(AnalyticsEvent.GENERATE_LEAD, { form: 'contact', package: defaultPackage || 'none' });
+        trackEvent(AnalyticsEvent.CONTACT_SUBMIT, { package: pkg || 'none' });
+        trackEvent(AnalyticsEvent.GENERATE_LEAD, { form: 'contact', package: pkg || 'none' });
       } else if (res.status === 503) {
         // Email not configured yet — guide to WhatsApp
         setStatus('fallback');
@@ -80,9 +88,9 @@ export function ContactForm({ defaultPackage = '' }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-      {defaultPackage && (
+      {pkg && (
         <p className="rounded-sm border border-border bg-surface px-4 py-2 font-mono text-caption text-muted">
-          Selected package: <span className="text-accent">{defaultPackage}</span>
+          Selected package: <span className="text-accent">{pkg}</span>
         </p>
       )}
 

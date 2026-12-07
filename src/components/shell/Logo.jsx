@@ -50,7 +50,12 @@ export function Logo({ className, compact = false }) {
         alt={siteConfig.brand.name}
         width={785}
         height={587}
-        priority
+        // Eager but LOW priority, not `priority`: it is above the fold and still
+        // loads at once, but no <link rel=preload> is emitted for it, so a ~44px
+        // mark does not compete with the hero image (the LCP element). React 19
+        // auto-preloads every non-lazy <img> unless fetchPriority is "low".
+        loading="eager"
+        fetchPriority="low"
         // Widest render is 44px x 1.337 ≈ 59px.
         sizes="(min-width: 768px) 60px, 48px"
         className={cn(

@@ -3,15 +3,10 @@
  *
  * CONTENT RULES (enforced, not aspirational):
  * Nothing here states team size, revenue, awards, testimonials, client names,
- * outcome percentages, or years of experience. The only quantitative claims on
- * the page are the two corroborated in-repo — 16+ projects (16 entries in
- * content/caseStudies.js) and 7+ live clients (9 entries in data/clients.js) —
- * plus the performance targets in content/whyMe.js, which are presented as
- * standards Avenix holds itself to, NOT as results clients achieved.
- *
- * "100% Client Satisfaction" is deliberately absent: it stays on the homepage,
- * but an unauditable percentage undercuts a page whose whole job is earning
- * trust through substance.
+ * outcome percentages, project/client counts, or years of experience. The only
+ * quantitative claims on the page are the performance targets in
+ * content/whyMe.js, presented as standards Avenix holds itself to, NOT as
+ * results clients achieved.
  *
  * Voice: Avenix, never "I". The founder is named in the founder section as a
  * subject, not a narrator.
@@ -141,15 +136,6 @@ export const principles = [
     description:
       'The business signing off today will not be the business in three years. We build for that one too.',
   },
-];
-
-/**
- * 09 — Trust. Only the two corroborated counts. Framed as scope of work to
- * date, never as outcomes produced for clients.
- */
-export const trackRecord = [
-  { id: 'projects', value: '16+', label: 'Projects shipped' },
-  { id: 'clients', value: '7+', label: 'Live clients' },
 ];
 
 /** 04 — Founder. Philosophy behind the studio; no biography, no CV. */

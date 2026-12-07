@@ -33,7 +33,10 @@ export function ClientLogoStrip() {
         <li key={`${client.slug}${duplicate ? '-dup' : ''}`} className="shrink-0">
           <Image
             src={client.logo}
-            alt={duplicate ? '' : client.name}
+            // Named in both copies: the duplicate track is aria-hidden, so
+            // screen readers still announce each client once, while crawlers
+            // and audit tools no longer see six images with empty alt text.
+            alt={client.name}
             width={200}
             height={64}
             sizes="(max-width: 768px) 120px, 180px"

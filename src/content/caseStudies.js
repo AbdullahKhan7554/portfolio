@@ -13,9 +13,8 @@ import { servicePages } from '@/data/servicePages';
  *
  * `seoTitle` / `seoDescription` are OPTIONAL and used ONLY by generateMetadata
  * in app/work/[slug]/page.js — never rendered on the page. They exist because
- * eight of these entries carry a formulaic one-line `summary` ("A modern
- * website for a solar energy company, built with Next.js") that is unique as a
- * string but interchangeable as a search result. The replacements are composed
+ * a formulaic one-line `summary` is unique as a string but interchangeable as
+ * a search result. The replacements are composed
  * from each entry's OWN `problem` copy, so no new claim is introduced — the
  * on-page `summary` is deliberately left exactly as it was.
  */
@@ -27,13 +26,6 @@ export const PROJECT_TYPES = [
   { id: 'fitness', label: 'Fitness' },
   { id: 'salon', label: 'Salon' },
   { id: 'ecommerce', label: 'E-Commerce' },
-  { id: 'realestate', label: 'Real Estate' },
-  { id: 'solar', label: 'Solar' },
-  { id: 'events', label: 'Events' },
-  { id: 'law', label: 'Legal' },
-  { id: 'accounting', label: 'Accountancy' },
-  { id: 'pet', label: 'Pet Care' },
-  { id: 'homeservices', label: 'Home Services' },
   { id: 'business', label: 'Business' },
   { id: 'restaurant', label: 'Restaurant' },
   { id: 'production', label: 'Video Production' },
@@ -43,6 +35,8 @@ export const PROJECT_TYPES = [
 export const caseStudies = [
   {
     slug: 'smile-heaven-dental',
+    // First published on this site (git history). Article datePublished.
+    publishedAt: '2026-06-28',
     /** Which /services/<slug> page this build belongs under. */
     service: 'seo',
     title: 'Smile Heaven Dental',
@@ -73,6 +67,8 @@ export const caseStudies = [
   },
   {
     slug: 'voila-luxury-skincare',
+    // First published on this site (git history). Article datePublished.
+    publishedAt: '2026-06-28',
     /** Which /services/<slug> page this build belongs under. */
     service: 'seo',
     title: 'Voila Luxury Skincare',
@@ -103,6 +99,8 @@ export const caseStudies = [
   },
   {
     slug: 'xtreme-fitness',
+    // First published on this site (git history). Article datePublished.
+    publishedAt: '2026-06-28',
     /** Which /services/<slug> page this build belongs under. */
     service: 'web-development',
     title: 'XTREME Fitness',
@@ -133,6 +131,8 @@ export const caseStudies = [
   },
   {
     slug: 'builtu-gym',
+    // First published on this site (git history). Article datePublished.
+    publishedAt: '2026-06-28',
     /** Which /services/<slug> page this build belongs under. */
     service: 'web-development',
     title: 'Builtu Gym',
@@ -161,6 +161,8 @@ export const caseStudies = [
   },
   {
     slug: 'scissors-vip-salon',
+    // First published on this site (git history). Article datePublished.
+    publishedAt: '2026-06-28',
     /** Which /services/<slug> page this build belongs under. */
     service: 'web-development',
     title: 'Scissors VIP Salon',
@@ -190,217 +192,9 @@ export const caseStudies = [
     tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
   },
   {
-    slug: 'pet-care',
-    /** Which /services/<slug> page this build belongs under. */
-    service: 'web-development',
-    seoTitle: 'Pet Care Website Design & Development — Case Study',
-    seoDescription:
-      'How we built a fast, trustworthy website for a pet care business to present its services and capture enquiries, engineered on Next.js by Avenix Studio.',
-    title: 'Pet Care Website',
-    client: 'Pet Care Business',
-    type: 'pet',
-    niche: 'Pet Care',
-    year: '2025',
-    liveUrl: 'https://pet-steel-eta.vercel.app',
-    isLive: true,
-    featured: false,
-    image: '/images/work/pet.png',
-    summary: 'Services laid out plainly and enquiries one tap away, on a fast Next.js build for a pet care business.',
-    problem:
-      'A pet care business needed a fast, trustworthy online presence to present its services and capture enquiries.',
-    solution: [
-      'Fast Next.js build with a clear services structure',
-      'Mobile-first, brand-aligned presentation',
-      'Enquiry-focused layout and calls to action',
-    ],
-    results: [
-      { value: 1, suffix: '', label: 'Live deployment' },
-      { value: 100, suffix: '%', label: 'Mobile-first delivery' },
-    ],
-    tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-  },
-  {
-    slug: 'accountancy-firm',
-    /** Which /services/<slug> page this build belongs under. */
-    service: 'web-development',
-    seoTitle: 'Accountancy Firm Website Design & Development — Case Study',
-    seoDescription:
-      'How we built a credible, professional web presence for an accountancy firm to present its services and win client trust, engineered on Next.js.',
-    title: 'Accountancy Firm Website',
-    client: 'Accountancy Firm',
-    type: 'accounting',
-    niche: 'Accountancy',
-    year: '2025',
-    liveUrl: 'https://accountance.vercel.app',
-    isLive: true,
-    featured: false,
-    image: '/images/work/account.png',
-    summary: 'An accountancy firm that needed to look as credible online as it is in practice. Built on Next.js.',
-    problem:
-      'Accountancy is sold on trust, and the firm had nothing online that conveyed any. It needed a professional presence for its services.',
-    solution: [
-      'Fast Next.js build with a clear services structure',
-      'Mobile-first, brand-aligned presentation',
-      'Enquiry-focused layout and calls to action',
-    ],
-    results: [
-      { value: 1, suffix: '', label: 'Live deployment' },
-      { value: 100, suffix: '%', label: 'Mobile-first delivery' },
-    ],
-    tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-  },
-  {
-    slug: 'solar-company',
-    /** Which /services/<slug> page this build belongs under. */
-    service: 'web-development',
-    seoTitle: 'Solar Company Website Design & Development — Case Study',
-    seoDescription:
-      'How we built a fast, credible website for a solar energy company to present its offering and generate leads, engineered on Next.js by Avenix Studio.',
-    title: 'Solar Company Website',
-    client: 'Solar Energy Company',
-    type: 'solar',
-    niche: 'Solar Energy',
-    year: '2025',
-    liveUrl: 'https://solar-compan.vercel.app',
-    isLive: true,
-    featured: false,
-    image: '/images/work/solar.png',
-    summary: 'A solar energy company’s offering, presented fast and clearly enough to bring in leads. Built on Next.js.',
-    problem:
-      'A solar energy company needed a fast, credible website to present its offering and generate leads.',
-    solution: [
-      'Fast Next.js build with a clear services structure',
-      'Mobile-first, brand-aligned presentation',
-      'Lead-focused layout and calls to action',
-    ],
-    results: [
-      { value: 1, suffix: '', label: 'Live deployment' },
-      { value: 100, suffix: '%', label: 'Mobile-first delivery' },
-    ],
-    tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-  },
-  {
-    slug: 'events',
-    /** Which /services/<slug> page this build belongs under. */
-    service: 'web-development',
-    seoTitle: 'Events Business Website Design & Development — Case Study',
-    seoDescription:
-      'How we built an attractive, fast website for an events business to showcase its work and capture enquiries, engineered on Next.js by Avenix Studio.',
-    title: 'Events Website',
-    client: 'Events Business',
-    type: 'events',
-    niche: 'Events',
-    year: '2025',
-    liveUrl: 'https://event-ivory.vercel.app',
-    isLive: true,
-    featured: false,
-    image: '/images/work/event.png',
-    summary: 'Show the work, take the enquiry. An events business site on Next.js.',
-    problem:
-      'The work is the selling point here, so it had to be shown properly and load fast. Enquiries needed to be simple from there.',
-    solution: [
-      'Fast Next.js build with a clear services structure',
-      'Mobile-first, brand-aligned presentation',
-      'Enquiry-focused layout and calls to action',
-    ],
-    results: [
-      { value: 1, suffix: '', label: 'Live deployment' },
-      { value: 100, suffix: '%', label: 'Mobile-first delivery' },
-    ],
-    tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-  },
-  {
-    slug: 'law-firm',
-    /** Which /services/<slug> page this build belongs under. */
-    service: 'web-development',
-    seoTitle: 'Law Firm Website Design & Development — Case Study',
-    seoDescription:
-      'How we built a credible, authoritative web presence for a law firm to present its practice areas and win client trust, engineered on Next.js.',
-    title: 'Law Firm Website',
-    client: 'Law Firm',
-    type: 'law',
-    niche: 'Legal',
-    year: '2025',
-    liveUrl: 'https://law-firm-pi-ebon.vercel.app',
-    isLive: true,
-    featured: false,
-    image: '/images/work/law.png',
-    summary: 'Practice areas presented clearly enough to earn trust before the first call. A Next.js build for a law firm.',
-    problem:
-      'A law firm needed a credible, authoritative web presence to present its practice areas and win client trust.',
-    solution: [
-      'Fast Next.js build with a clear practice-areas structure',
-      'Mobile-first, brand-aligned presentation',
-      'Enquiry-focused layout and calls to action',
-    ],
-    results: [
-      { value: 1, suffix: '', label: 'Live deployment' },
-      { value: 100, suffix: '%', label: 'Mobile-first delivery' },
-    ],
-    tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-  },
-  {
-    slug: 'real-estate',
-    /** Which /services/<slug> page this build belongs under. */
-    service: 'web-development',
-    seoTitle: 'Real Estate Website Design & Development — Case Study',
-    seoDescription:
-      'How we built a fast, attractive website for a real estate business to present listings and capture enquiries, engineered on Next.js by Avenix Studio.',
-    title: 'Real Estate Website',
-    client: 'Real Estate Business',
-    type: 'realestate',
-    niche: 'Real Estate',
-    year: '2025',
-    liveUrl: 'https://realestate-nine-beige-15.vercel.app',
-    isLive: true,
-    featured: false,
-    image: '/images/work/real estate (1).png',
-    summary: 'Listings up front, enquiries easy. A fast Next.js site for a real estate business.',
-    problem:
-      'Listings are the product here. The business needed somewhere fast and attractive to present them and take enquiries.',
-    solution: [
-      'Fast Next.js build with a clear listings structure',
-      'Mobile-first, brand-aligned presentation',
-      'Enquiry-focused layout and calls to action',
-    ],
-    results: [
-      { value: 1, suffix: '', label: 'Live deployment' },
-      { value: 100, suffix: '%', label: 'Mobile-first delivery' },
-    ],
-    tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-  },
-  {
-    slug: 'home-services',
-    /** Which /services/<slug> page this build belongs under. */
-    service: 'web-development',
-    seoTitle: 'Home Services Website Design & Development — Case Study',
-    seoDescription:
-      'How we built a fast, trustworthy website for a home services business to present its services and book jobs, engineered on Next.js by Avenix Studio.',
-    title: 'Home Services Website',
-    client: 'Home Services Business',
-    type: 'homeservices',
-    niche: 'Home Services',
-    year: '2025',
-    liveUrl: 'https://homeservice-swart.vercel.app',
-    isLive: true,
-    featured: false,
-    image: '/images/work/service.png',
-    summary: 'A home services business that needed jobs booked, not just a brochure. Built on Next.js.',
-    problem:
-      'A home services business needed a fast, trustworthy site. The goal was never traffic. It was booked jobs.',
-    solution: [
-      'Fast Next.js build with a clear services structure',
-      'Mobile-first, brand-aligned presentation',
-      'Booking-focused layout and calls to action',
-    ],
-    results: [
-      { value: 1, suffix: '', label: 'Live deployment' },
-      { value: 100, suffix: '%', label: 'Mobile-first delivery' },
-    ],
-    tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel'],
-  },
-  {
     slug: 'electronics-store',
+    // First published on this site (git history). Article datePublished.
+    publishedAt: '2026-07-15',
     /** Which /services/<slug> page this build belongs under. */
     service: 'software-development',
     title: 'Electronics Store Website',
@@ -435,6 +229,8 @@ export const caseStudies = [
     // 'forward-solution' so the existing /work/forward-solution URL keeps
     // resolving — changing it would break any live link to this case study.
     slug: 'forward-solution',
+    // First published on this site (git history). Article datePublished.
+    publishedAt: '2026-07-15',
     /** Which /services/<slug> page this build belongs under. */
     service: 'web-development',
     seoTitle: 'Agriprom — Business Solutions Website Case Study',
@@ -465,6 +261,8 @@ export const caseStudies = [
   },
   {
     slug: 'paper-boat',
+    // First published on this site (git history). Article datePublished.
+    publishedAt: '2026-08-19',
     /** Which /services/<slug> page this build belongs under. */
     service: 'web-development',
     seoTitle: 'Paper Boat — Video Production Company Website Case Study',
@@ -499,6 +297,8 @@ export const caseStudies = [
   },
   {
     slug: 'seven-guys',
+    // First published on this site (git history). Article datePublished.
+    publishedAt: '2026-08-19',
     /** Which /services/<slug> page this build belongs under. */
     service: 'software-development',
     title: 'Seven Guys',

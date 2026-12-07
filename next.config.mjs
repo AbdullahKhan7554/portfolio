@@ -53,6 +53,15 @@ const nextConfig = {
       // The old "Gym Website" entry was an unbranded template of the same
       // gym build as XTREME Fitness; its traffic goes to the real case study.
       { source: '/work/gym-website', destination: '/work/xtreme-fitness', statusCode: 301 },
+      // Seven unbranded demo builds were removed outright (2026-12-07). Their
+      // old URLs land on the /work index rather than 404.
+      { source: '/work/pet-care', destination: '/work', statusCode: 301 },
+      { source: '/work/accountancy-firm', destination: '/work', statusCode: 301 },
+      { source: '/work/solar-company', destination: '/work', statusCode: 301 },
+      { source: '/work/events', destination: '/work', statusCode: 301 },
+      { source: '/work/law-firm', destination: '/work', statusCode: 301 },
+      { source: '/work/real-estate', destination: '/work', statusCode: 301 },
+      { source: '/work/home-services', destination: '/work', statusCode: 301 },
     ];
   },
   async headers() {

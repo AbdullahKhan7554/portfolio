@@ -1,5 +1,11 @@
 import { siteConfig, organizationSchemaData, DISPLAY_EMAIL } from '@/config/site';
-import { STREET_ADDRESS, POSTAL_CODE } from '@/config/localBusiness';
+import {
+  STREET_ADDRESS,
+  POSTAL_CODE,
+  GBP_MAPS_URL,
+  HAS_STREET_ADDRESS,
+  HAS_GBP_MAPS_URL,
+} from '@/config/localBusiness';
 import { services } from '@/data/services';
 import {
   founderBio,
@@ -29,11 +35,46 @@ export const FOUNDER_ID = `${siteConfig.url}/founder#person`;
 export const FOUNDER_ROLE = 'Founder & Full-Stack Developer';
 export const FOUNDER_IMAGE = '/images/abdullah-khan.webp';
 
-/** JSON-LD: Organization (the Avenix Studio brand). Injected site-wide. */
+/**
+ * Canonical telephone for structured data, in E.164. Schema-only: the visible
+ * number keeps its spaced display format.
+ */
+const ORG_TELEPHONE = '+923026234429';
+
+/**
+ * The ONE area-served statement for the studio entity. Used by the org node and
+ * its contactPoint so no two blocks disagree about where the business works.
+ */
+const ORG_AREA_SERVED = [
+  { '@type': 'City', name: 'Lahore' },
+  { '@type': 'Country', name: 'Pakistan' },
+  'Worldwide',
+];
+
+/**
+ * JSON-LD: the studio entity (#organization). Injected site-wide from
+ * layout.js, and the ONLY node on any page that declares ORGANIZATION_ID in
+ * full. Everything else references it by @id.
+ *
+ * Typed `ProfessionalService` (a LocalBusiness, and therefore an Organization)
+ * so the one node carries both the brand and the local-business signals. It
+ * replaces what used to be three separate declarations of the same @id (an
+ * Organization block, a local-business @graph in layout.js and a homepage
+ * @graph) that disagreed on telephone format and areaServed.
+ *
+ * NO `geo`: no verified coordinates exist, and a fabricated one on a
+ * local-business entity is exactly what gets a listing distrusted.
+ */
 export function organizationSchema() {
+  const sameAs = [
+    ...organizationSchemaData.sameAs,
+    founderProfiles.find((p) => p.label === 'GitHub')?.href,
+    founderProfiles.find((p) => p.label === 'Upwork')?.href,
+    ...(HAS_GBP_MAPS_URL ? [GBP_MAPS_URL] : []),
+  ].filter(Boolean);
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': 'ProfessionalService',
     '@id': ORGANIZATION_ID,
     name: organizationSchemaData.name,
     // The domain is avenixstudios.com, so the plural is how the brand is
@@ -45,18 +86,18 @@ export function organizationSchema() {
       '@type': 'ImageObject',
       url: organizationSchemaData.logo,
     },
-    image: organizationSchemaData.logo,
+    image: siteConfig.seo.ogImage.url,
     description: ORG_DESCRIPTION,
     email: DISPLAY_EMAIL,
-    telephone: siteConfig.contact.phone,
+    telephone: ORG_TELEPHONE,
+    priceRange: '$$',
     foundingDate: organizationSchemaData.foundingDate,
     founder: { '@type': 'Person', '@id': FOUNDER_ID, name: siteConfig.brand.founder },
-    // sameAs: official social profiles (Instagram, Facebook, LinkedIn, GitHub, X).
-    sameAs: organizationSchemaData.sameAs,
-    areaServed: organizationSchemaData.areaServed,
+    sameAs: [...new Set(sameAs)],
+    areaServed: ORG_AREA_SERVED,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: STREET_ADDRESS,
+      ...(HAS_STREET_ADDRESS && { streetAddress: STREET_ADDRESS }),
       addressLocality: organizationSchemaData.address.locality,
       postalCode: POSTAL_CODE,
       addressRegion: organizationSchemaData.address.region,
@@ -66,10 +107,27 @@ export function organizationSchema() {
       '@type': 'ContactPoint',
       contactType: 'sales',
       email: DISPLAY_EMAIL,
-      telephone: siteConfig.contact.phone,
-      areaServed: organizationSchemaData.areaServed,
+      telephone: ORG_TELEPHONE,
+      areaServed: ORG_AREA_SERVED,
       availableLanguage: ['English'],
     },
+    // Topics only — the brand and founder names are entities, not expertise.
+    knowsAbout: siteConfig.seo.keywords.filter(
+      (k) => k !== siteConfig.brand.name && k !== siteConfig.brand.founder,
+    ),
+    // Every entry maps to a real service in src/data/services.js. Expressed as
+    // `makesOffer` → Service, not `serviceType` (defined on Service only).
+    makesOffer: [
+      'Web Development',
+      'Mobile App Development',
+      'Search Engine Optimization',
+      'Meta Ads Management',
+      'AI Automation',
+      'Software Development',
+      'Next.js Development',
+      'AI Agents',
+      'Technical SEO',
+    ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
   };
 }
 
@@ -121,87 +179,6 @@ export function profilePageSchema() {
     name: `${siteConfig.brand.founder} — ${FOUNDER_ROLE}, ${siteConfig.brand.name}`,
     // Reference only — the full Person is already on this page from layout.js.
     mainEntity: { '@type': 'Person', '@id': FOUNDER_ID },
-  };
-}
-
-/** JSON-LD: ProfessionalService (the studio as a discoverable service business). */
-export function professionalServiceSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    // Same @id as the site-wide Organization node, so consumers merge the two
-    // into ONE entity instead of reading two different businesses.
-    '@id': ORGANIZATION_ID,
-    name: siteConfig.brand.name,
-    url: siteConfig.url,
-    image: siteConfig.seo.ogImage.url,
-    logo: `${siteConfig.url}/logo.png`,
-    description: ORG_DESCRIPTION,
-    email: DISPLAY_EMAIL,
-    telephone: '+92 302 6234429',
-    priceRange: '$$',
-    /**
-     * The local signal. `ProfessionalService` is a subtype of `LocalBusiness`,
-     * so this block IS the studio's local-business entity — there is
-     * deliberately no second LocalBusiness node, because emitting one on the
-     * same URL would describe the same organisation twice and leave a consumer
-     * to guess which is authoritative.
-     *
-     * City and Country are named explicitly rather than left at the previous
-     * bare 'Worldwide', which said nothing about where the business actually
-     * is. 'Worldwide' is RETAINED alongside them because it is also true and is
-     * what the footer and `organizationSchemaData` already claim.
-     *
-     * NO `geo` AND NO `streetAddress`. Neither is in client.config.js, and a
-     * fabricated coordinate or street on a local-business entity is exactly the
-     * kind of claim that gets a listing distrusted. Locality-level only until
-     * real values are supplied.
-     */
-    areaServed: [
-      { '@type': 'City', name: siteConfig.contact.address.locality },
-      { '@type': 'Country', name: 'Pakistan' },
-      'Worldwide',
-    ],
-    founder: { '@type': 'Person', '@id': FOUNDER_ID, name: siteConfig.brand.founder },
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: STREET_ADDRESS,
-      addressLocality: siteConfig.contact.address.locality,
-      postalCode: POSTAL_CODE,
-      addressRegion: siteConfig.contact.address.region,
-      addressCountry: siteConfig.contact.address.country,
-    },
-    // The same five profiles the footer links to (FooterPremium CONNECT_LINKS):
-    // the studio's own LinkedIn/Instagram/Facebook plus the founder's GitHub
-    // and Upwork.
-    sameAs: [
-      siteConfig.social.linkedin,
-      founderProfiles.find((p) => p.label === 'GitHub')?.href,
-      founderProfiles.find((p) => p.label === 'Upwork')?.href,
-      siteConfig.social.instagram,
-      siteConfig.social.facebook,
-    ].filter(Boolean),
-    // Topics only — the brand and founder names are entities, not expertise.
-    knowsAbout: siteConfig.seo.keywords.filter(
-      (k) => k !== siteConfig.brand.name && k !== siteConfig.brand.founder,
-    ),
-    // Mirrors the four dedicated service routes plus the existing build
-    // capabilities. Every entry maps to a real service in src/data/services.js
-    // — nothing is listed here that the studio does not sell.
-    // Expressed as `makesOffer` → Service, not `serviceType`: schema.org defines
-    // `serviceType` on Service only, so on ProfessionalService it failed
-    // validation.
-    makesOffer: [
-      'Web Development',
-      'Mobile App Development',
-      'Search Engine Optimization',
-      'Meta Ads Management',
-      'AI Automation',
-      'Software Development',
-      'Next.js Development',
-      'AI Agents',
-      'Technical SEO',
-    ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
   };
 }
 
@@ -347,18 +324,6 @@ export function faqSchema(faqs) {
       name: f.question,
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
     })),
-  };
-}
-
-/**
- * JSON-LD: the homepage @graph — ProfessionalService + WebSite in one block.
- * Each node drops its own @context; the graph carries it once.
- */
-export function homepageGraphSchema() {
-  const strip = ({ '@context': _ctx, ...node }) => node;
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [strip(professionalServiceSchema()), strip(websiteSchema())],
   };
 }
 

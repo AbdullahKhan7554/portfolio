@@ -95,10 +95,10 @@ export function IntroVisual({ variant = 'entry', out = false, reduced = false })
           }
         >
           {/* Plain <img> on purpose: a splash that must paint instantly on any
-              device without depending on the Next image optimizer. The root
-              layout preloads /logo.png (as="image", fetchPriority="high"), so by
-              the time any navigation can fire it is already decoded and the
-              route variant never shows an empty box. */}
+              device without depending on the Next image optimizer.
+              fetchPriority="high" requests it as soon as the intro mounts; it
+              is no longer preloaded site-wide from the root layout, where it
+              competed with each page's real LCP image. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo.png"

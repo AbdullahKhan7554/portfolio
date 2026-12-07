@@ -2,8 +2,6 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '@/components/ui/Button';
 import { siteConfig } from '@/config/site';
 
@@ -36,6 +34,29 @@ const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 /**
+ * GSAP is loaded with a dynamic import so it ships as its own async chunk that
+ * only the homepage hero ever requests — a static import let it ride along in
+ * chunks other routes fetch. The download starts when the hero MOUNTS — never
+ * at module evaluation: <Link href="/"> prefetches (and evaluates) this module
+ * on every page, so a module-level kick-off would fetch GSAP site-wide again.
+ * On a first homepage visit it still lands well inside the cinematic intro.
+ */
+let gsapModules = null;
+let gsapPromise = null;
+function loadGsap() {
+  gsapPromise ??= Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
+    ([g, st]) => {
+      gsapModules = {
+        gsap: g.gsap ?? g.default,
+        ScrollTrigger: st.ScrollTrigger ?? st.default,
+      };
+      return gsapModules;
+    },
+  );
+  return gsapPromise;
+}
+
+/**
  * Headline — SEO-approved H1 copy. `accent` renders in champagne gold. Kept as
  * data so the word-reveal markup below stays generic.
  */
@@ -49,18 +70,6 @@ const TAGLINE = 'We Build Digital Products That Drive Real Impact.';
 
 const SUPPORT =
   'Web, mobile, and AI products for ambitious brands. Designed, engineered and marketed end to end.';
-
-/**
- * Three stats, per Abdullah's figures. "16+" matches the entry count in
- * content/caseStudies.js. "100% Client Satisfaction" is Abdullah's own claim —
- * it is not derived from any data in this repo. Rendered at their FINAL values
- * on the server (crawlers, no-JS, reduced motion); GSAP counts up from zero.
- */
-const STATS = [
-  { value: 16, suffix: '+', label: 'Projects shipped' },
-  { value: 7, suffix: '+', label: 'Live clients' },
-  { value: 100, suffix: '%', label: 'Client satisfaction' },
-];
 
 /**
  * Hero background — final.webp, 1536x1024 (3:2), q92 re-encode of the PNG
@@ -78,234 +87,240 @@ export function Hero() {
     if (!root) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    gsap.registerPlugin(ScrollTrigger);
-
     const html = document.documentElement;
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    let gateObserver;
-    let removePointer = () => {};
+    let cancelled = false;
+    let teardown = () => {};
 
-    const ctx = gsap.context(() => {
-      const q = gsap.utils.selector(root);
-      const words = q('.hx-word');
-      const fades = q('[data-hx-fade]');
-      const counters = q('[data-hx-count]');
-      const bg = q('.hx-bg')[0];
-      const orbit = q('.hx-orbit')[0];
-      const orbitTilt = q('.hx-orbit-tilt')[0];
+    const start = ({ gsap, ScrollTrigger }, withEntrance) => {
+      gsap.registerPlugin(ScrollTrigger);
 
-      // ---- Start state (inline; supersedes the CSS gate once applied) -----
-      // `y: 0` is load-bearing. While `intro-active` is on <html>, the CSS gate
-      // holds each word at translateY(110%); GSAP would read that as a PIXEL
-      // offset and keep it after the yPercent tween ends, leaving the headline
-      // parked below its clip. Zeroing y hands the whole offset to yPercent.
-      gsap.set(words, { y: 0, yPercent: 110 });
-      gsap.set(fades, { autoAlpha: 0, y: 22 });
-      gsap.set(q('.hx-rule'), { scaleX: 0 });
-      if (bg) gsap.set(bg, { scale: 1.1 });
-      if (orbit) gsap.set(orbit, { autoAlpha: 0, scale: 0.86 });
-      counters.forEach((el) => {
-        el.textContent = '0';
-      });
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      let gateObserver;
+      let removePointer = () => {};
 
-      // ---- Entrance -------------------------------------------------------
-      // expo.out everywhere: fast start, long settle, no overshoot.
-      const intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
-      if (bg) intro.to(bg, { scale: 1, duration: 2.6, ease: 'power3.out' }, 0);
-      intro
-        .to(q('.hx-rule'), { scaleX: 1, duration: 1 }, 0.1)
-        .to(q('[data-hx-fade="eyebrow"]'), { autoAlpha: 1, y: 0, duration: 0.9 }, 0.15)
-        .to(words, { yPercent: 0, duration: 1.15, stagger: 0.055 }, 0.22)
-        .to(
-          q('[data-hx-fade="body"]'),
-          { autoAlpha: 1, y: 0, duration: 1, stagger: 0.09 },
-          0.7,
-        )
-        .to(q('[data-hx-fade="bar"]'), { autoAlpha: 1, y: 0, duration: 1 }, 1.0);
-      if (orbit) {
-        intro.to(
-          orbit,
-          { autoAlpha: 1, scale: 1, duration: 2, ease: 'power3.out' },
-          0.45,
-        );
-      }
-      counters.forEach((el, i) => {
-        const end = Number(el.dataset.hxCount);
-        const state = { v: 0 };
-        intro.to(
-          state,
-          {
-            v: end,
-            duration: 1.8,
-            ease: 'power2.out',
-            onUpdate: () => {
-              el.textContent = String(Math.round(state.v));
-            },
-          },
-          1.1 + i * 0.12,
-        );
-      });
+      const ctx = gsap.context(() => {
+        const q = gsap.utils.selector(root);
+        const words = q('.hx-word');
+        const fades = q('[data-hx-fade]');
+        const bg = q('.hx-bg')[0];
+        const orbit = q('.hx-orbit')[0];
+        const orbitTilt = q('.hx-orbit-tilt')[0];
 
-      if (html.classList.contains('intro-active')) {
-        gateObserver = new MutationObserver(() => {
-          if (!html.classList.contains('intro-active')) {
-            gateObserver.disconnect();
+        // Skipped only when GSAP arrived too late to hide the copy before it
+        // was already on screen; animating it out and back would flash.
+        if (withEntrance) {
+          // ---- Start state (inline; supersedes the CSS gate once applied) -----
+          // `y: 0` is load-bearing. While `intro-active` is on <html>, the CSS gate
+          // holds each word at translateY(110%); GSAP would read that as a PIXEL
+          // offset and keep it after the yPercent tween ends, leaving the headline
+          // parked below its clip. Zeroing y hands the whole offset to yPercent.
+          gsap.set(words, { y: 0, yPercent: 110 });
+          gsap.set(fades, { autoAlpha: 0, y: 22 });
+          gsap.set(q('.hx-rule'), { scaleX: 0 });
+          if (bg) gsap.set(bg, { scale: 1.1 });
+          if (orbit) gsap.set(orbit, { autoAlpha: 0, scale: 0.86 });
+
+          // ---- Entrance -------------------------------------------------------
+          // expo.out everywhere: fast start, long settle, no overshoot.
+          const intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+          if (bg) intro.to(bg, { scale: 1, duration: 2.6, ease: 'power3.out' }, 0);
+          intro
+            .to(q('.hx-rule'), { scaleX: 1, duration: 1 }, 0.1)
+            .to(q('[data-hx-fade="eyebrow"]'), { autoAlpha: 1, y: 0, duration: 0.9 }, 0.15)
+            .to(words, { yPercent: 0, duration: 1.15, stagger: 0.055 }, 0.22)
+            .to(
+              q('[data-hx-fade="body"]'),
+              { autoAlpha: 1, y: 0, duration: 1, stagger: 0.09 },
+              0.7,
+            )
+            .to(q('[data-hx-fade="bar"]'), { autoAlpha: 1, y: 0, duration: 1 }, 1.0);
+          if (orbit) {
+            intro.to(
+              orbit,
+              { autoAlpha: 1, scale: 1, duration: 2, ease: 'power3.out' },
+              0.45,
+            );
+          }
+          if (html.classList.contains('intro-active')) {
+            gateObserver = new MutationObserver(() => {
+              if (!html.classList.contains('intro-active')) {
+                gateObserver.disconnect();
+                intro.play();
+              }
+            });
+            gateObserver.observe(html, { attributes: true, attributeFilter: ['class'] });
+          } else {
             intro.play();
           }
+        }
+
+        // ---- Orbital: slow continuous orbit ----------------------------------
+        const spin = gsap.to(q('.hx-orbit-spin'), {
+          rotation: 360,
+          duration: 36,
+          ease: 'none',
+          repeat: -1,
+          svgOrigin: '300 300',
         });
-        gateObserver.observe(html, { attributes: true, attributeFilter: ['class'] });
-      } else {
-        intro.play();
-      }
+        const counterSpin = gsap.to(q('.hx-orbit-spin-rev'), {
+          rotation: -360,
+          duration: 64,
+          ease: 'none',
+          repeat: -1,
+          svgOrigin: '300 300',
+        });
 
-      // ---- Orbital: slow continuous orbit ----------------------------------
-      const spin = gsap.to(q('.hx-orbit-spin'), {
-        rotation: 360,
-        duration: 36,
-        ease: 'none',
-        repeat: -1,
-        svgOrigin: '300 300',
-      });
-      const counterSpin = gsap.to(q('.hx-orbit-spin-rev'), {
-        rotation: -360,
-        duration: 64,
-        ease: 'none',
-        repeat: -1,
-        svgOrigin: '300 300',
-      });
-
-      // ---- Cinematic scroll-out into the next section ----------------------
-      // Copy lifts and dissolves, the photograph keeps zooming and sinks into
-      // the section's own ground. Scrubbed, so it is tied to the scrollbar,
-      // not a timer.
-      const scrollOut = {
-        trigger: root,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 0.6,
-      };
-      gsap.to(q('.hx-content'), {
-        yPercent: -14,
-        autoAlpha: 0,
-        ease: 'none',
-        scrollTrigger: scrollOut,
-      });
-      gsap.to(q('.hx-bar'), {
-        yPercent: -30,
-        autoAlpha: 0,
-        ease: 'none',
-        scrollTrigger: scrollOut,
-      });
-      gsap.to(q('.hx-bg-scroll'), {
-        scale: 1.14,
-        yPercent: 7,
-        ease: 'none',
-        scrollTrigger: scrollOut,
-      });
-      gsap.to(q('.hx-veil'), { opacity: 0.9, ease: 'none', scrollTrigger: scrollOut });
-      if (orbit) {
-        gsap.to(q('.hx-orbit-scroll'), {
-          yPercent: -18,
-          rotate: 24,
+        // ---- Cinematic scroll-out into the next section ----------------------
+        // Copy lifts and dissolves, the photograph keeps zooming and sinks into
+        // the section's own ground. Scrubbed, so it is tied to the scrollbar,
+        // not a timer.
+        const scrollOut = {
+          trigger: root,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        };
+        gsap.to(q('.hx-content'), {
+          yPercent: -14,
+          autoAlpha: 0,
           ease: 'none',
           scrollTrigger: scrollOut,
         });
-      }
+        gsap.to(q('.hx-bar'), {
+          yPercent: -30,
+          autoAlpha: 0,
+          ease: 'none',
+          scrollTrigger: scrollOut,
+        });
+        gsap.to(q('.hx-bg-scroll'), {
+          scale: 1.14,
+          yPercent: 7,
+          ease: 'none',
+          scrollTrigger: scrollOut,
+        });
+        gsap.to(q('.hx-veil'), { opacity: 0.9, ease: 'none', scrollTrigger: scrollOut });
+        if (orbit) {
+          gsap.to(q('.hx-orbit-scroll'), {
+            yPercent: -18,
+            rotate: 24,
+            ease: 'none',
+            scrollTrigger: scrollOut,
+          });
+        }
 
-      // ---- Pointer: parallax, spotlight, orbital tilt + speed --------------
-      if (finePointer) {
-        const spot = q('.hx-spotlight')[0];
-        const bgX = bg
-          ? gsap.quickTo(bg, 'x', { duration: 1.4, ease: 'power3.out' })
-          : null;
-        const bgY = bg
-          ? gsap.quickTo(bg, 'y', { duration: 1.4, ease: 'power3.out' })
-          : null;
-        const spotX = gsap.quickTo(spot, 'x', { duration: 0.7, ease: 'power3.out' });
-        const spotY = gsap.quickTo(spot, 'y', { duration: 0.7, ease: 'power3.out' });
-        const tiltY = orbitTilt
-          ? gsap.quickTo(orbitTilt, 'rotationY', { duration: 1.2, ease: 'power3.out' })
-          : null;
-        const tiltX = orbitTilt
-          ? gsap.quickTo(orbitTilt, 'rotationX', { duration: 1.2, ease: 'power3.out' })
-          : null;
-        if (orbitTilt)
-          gsap.set(orbitTilt, { rotationX: 64, rotationZ: -14, rotationY: 0 });
+        // ---- Pointer: parallax, spotlight, orbital tilt + speed --------------
+        if (finePointer) {
+          const spot = q('.hx-spotlight')[0];
+          const bgX = bg
+            ? gsap.quickTo(bg, 'x', { duration: 1.4, ease: 'power3.out' })
+            : null;
+          const bgY = bg
+            ? gsap.quickTo(bg, 'y', { duration: 1.4, ease: 'power3.out' })
+            : null;
+          const spotX = gsap.quickTo(spot, 'x', { duration: 0.7, ease: 'power3.out' });
+          const spotY = gsap.quickTo(spot, 'y', { duration: 0.7, ease: 'power3.out' });
+          const tiltY = orbitTilt
+            ? gsap.quickTo(orbitTilt, 'rotationY', { duration: 1.2, ease: 'power3.out' })
+            : null;
+          const tiltX = orbitTilt
+            ? gsap.quickTo(orbitTilt, 'rotationX', { duration: 1.2, ease: 'power3.out' })
+            : null;
+          if (orbitTilt)
+            gsap.set(orbitTilt, { rotationX: 64, rotationZ: -14, rotationY: 0 });
 
-        let spotOn = false;
-        let fast = false;
+          let spotOn = false;
+          let fast = false;
 
-        const onMove = (e) => {
-          const r = root.getBoundingClientRect();
-          const px = e.clientX - r.left;
-          const py = e.clientY - r.top;
-          const nx = px / r.width - 0.5; // -0.5 … 0.5
-          const ny = py / r.height - 0.5;
+          const onMove = (e) => {
+            const r = root.getBoundingClientRect();
+            const px = e.clientX - r.left;
+            const py = e.clientY - r.top;
+            const nx = px / r.width - 0.5; // -0.5 … 0.5
+            const ny = py / r.height - 0.5;
 
-          bgX?.(-nx * 26);
-          bgY?.(-ny * 18);
-          spotX(px);
-          spotY(py);
-          tiltY?.(nx * 18);
-          tiltX?.(64 - ny * 12);
+            bgX?.(-nx * 26);
+            bgY?.(-ny * 18);
+            spotX(px);
+            spotY(py);
+            tiltY?.(nx * 18);
+            tiltX?.(64 - ny * 12);
 
-          if (!spotOn) {
-            spotOn = true;
-            gsap.to(spot, { opacity: 1, duration: 0.8, ease: 'power2.out' });
-          }
+            if (!spotOn) {
+              spotOn = true;
+              gsap.to(spot, { opacity: 1, duration: 0.8, ease: 'power2.out' });
+            }
 
-          // Near the orbital → it quickens; away → it settles back.
-          if (orbit) {
-            const o = orbit.getBoundingClientRect();
-            const dx = e.clientX - (o.left + o.width / 2);
-            const dy = e.clientY - (o.top + o.height / 2);
-            const near = Math.hypot(dx, dy) < o.width * 0.5;
-            if (near !== fast) {
-              fast = near;
+            // Near the orbital → it quickens; away → it settles back.
+            if (orbit) {
+              const o = orbit.getBoundingClientRect();
+              const dx = e.clientX - (o.left + o.width / 2);
+              const dy = e.clientY - (o.top + o.height / 2);
+              const near = Math.hypot(dx, dy) < o.width * 0.5;
+              if (near !== fast) {
+                fast = near;
+                gsap.to([spin, counterSpin], {
+                  timeScale: near ? 5 : 1,
+                  duration: near ? 0.9 : 1.6,
+                  ease: 'power2.out',
+                });
+                gsap.to(q('.hx-orbit-glow'), {
+                  opacity: near ? 1 : 0.55,
+                  duration: 0.9,
+                  ease: 'power2.out',
+                });
+              }
+            }
+          };
+
+          const onLeave = () => {
+            spotOn = false;
+            gsap.to(spot, { opacity: 0, duration: 0.9, ease: 'power2.out' });
+            bgX?.(0);
+            bgY?.(0);
+            tiltY?.(0);
+            tiltX?.(64);
+            if (fast) {
+              fast = false;
               gsap.to([spin, counterSpin], {
-                timeScale: near ? 5 : 1,
-                duration: near ? 0.9 : 1.6,
-                ease: 'power2.out',
-              });
-              gsap.to(q('.hx-orbit-glow'), {
-                opacity: near ? 1 : 0.55,
-                duration: 0.9,
+                timeScale: 1,
+                duration: 1.6,
                 ease: 'power2.out',
               });
             }
-          }
-        };
+          };
 
-        const onLeave = () => {
-          spotOn = false;
-          gsap.to(spot, { opacity: 0, duration: 0.9, ease: 'power2.out' });
-          bgX?.(0);
-          bgY?.(0);
-          tiltY?.(0);
-          tiltX?.(64);
-          if (fast) {
-            fast = false;
-            gsap.to([spin, counterSpin], {
-              timeScale: 1,
-              duration: 1.6,
-              ease: 'power2.out',
-            });
-          }
-        };
+          root.addEventListener('pointermove', onMove, { passive: true });
+          root.addEventListener('pointerleave', onLeave);
+          removePointer = () => {
+            root.removeEventListener('pointermove', onMove);
+            root.removeEventListener('pointerleave', onLeave);
+          };
+        }
+      }, root);
 
-        root.addEventListener('pointermove', onMove, { passive: true });
-        root.addEventListener('pointerleave', onLeave);
-        removePointer = () => {
-          root.removeEventListener('pointermove', onMove);
-          root.removeEventListener('pointerleave', onLeave);
-        };
-      }
-    }, root);
+      return () => {
+        gateObserver?.disconnect();
+        removePointer();
+        ctx.revert();
+      };
+    };
+
+    if (gsapModules) {
+      // Already loaded (client-side navigation back to /): apply the start
+      // state inside this layout effect, before first paint, as before.
+      teardown = start(gsapModules, true);
+    } else {
+      loadGsap().then((mods) => {
+        if (cancelled) return;
+        // Still behind the intro gate → the CSS is holding the start state, so
+        // the entrance can play. Gate already lifted → copy is visible; skip it.
+        teardown = start(mods, html.classList.contains('intro-active'));
+      });
+    }
 
     return () => {
-      gateObserver?.disconnect();
-      removePointer();
-      ctx.revert();
+      cancelled = true;
+      teardown();
     };
   }, []);
 
@@ -550,22 +565,13 @@ export function Hero() {
           In flow (not absolute) so on short screens it pushes the section
           taller instead of overlapping the copy. */}
       <div className="hx-bar container-page relative z-[2] w-full pb-6 md:pb-8">
+        {/* The stats row (project count, client count, satisfaction %) was
+            removed 2026-12-07: none of the three figures was auditable. The
+            hairline + scroll cue stay so the hero keeps its bottom edge. */}
         <div
           data-hx-fade="bar"
-          className="flex items-end justify-between gap-6 border-t border-white/[0.12] pt-5 md:pt-6"
+          className="flex items-end justify-end gap-6 border-t border-white/[0.12] pt-5 md:pt-6"
         >
-          <dl className="grid w-full max-w-xl grid-cols-3 gap-4 md:gap-10">
-            {STATS.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse justify-end gap-2">
-                <dt className="hx-label text-text-muted">{s.label}</dt>
-                <dd className="hx-stat">
-                  <span data-hx-count={s.value}>{s.value}</span>
-                  <span className="hx-gold">{s.suffix}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-
           <a
             href="#services"
             aria-label="Scroll to services"

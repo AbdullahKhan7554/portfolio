@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Reveal } from './Reveal';
 import { cn } from '@/lib/utils';
 
 /**
@@ -192,12 +191,15 @@ export function PageHeader({
             </ol>
           </nav>
         )}
-        <Reveal className="flex max-w-3xl flex-col gap-5">
+        {/* Plain div, NOT <Reveal>: Reveal starts hidden until JS hydrates and
+            whileInView fires, which held the H1/intro (the LCP element on every
+            inner page) invisible for seconds on mobile. Visible from first paint. */}
+        <div className="flex max-w-3xl flex-col gap-5">
           {eyebrow && <span className="eyebrow">{eyebrow}</span>}
           {title && <h1 className="text-h1 text-balance">{title}</h1>}
           {intro && <p className="measure text-lead text-muted">{intro}</p>}
           {children}
-        </Reveal>
+        </div>
       </div>
     </header>
   );

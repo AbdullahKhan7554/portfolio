@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -15,6 +15,14 @@ export function WorkGallery({ initialType = 'all' }) {
   const [type, setType] = useState(
     getShowcaseTypes().some((t) => t.id === initialType) ? initialType : 'all',
   );
+
+  // Deep links (/work?type=…) are applied after mount. Reading the URL here
+  // rather than via the page's searchParams keeps /work static; the server
+  // HTML is always the full "all" grid, which is also what crawlers index.
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get('type');
+    if (fromUrl && getShowcaseTypes().some((t) => t.id === fromUrl)) setType(fromUrl);
+  }, []);
 
   const selectType = useCallback((id) => {
     setType(id);

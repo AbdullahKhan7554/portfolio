@@ -15,7 +15,6 @@ import { getServiceSummaries } from '@/data/servicePages';
 import { BlogCard } from '@/components/ui/BlogCard';
 import { posts } from '@/content/blog';
 import { buildMetadata } from '@/lib/seo';
-import { homepageGraphSchema, jsonLd } from '@/lib/schema';
 
 const latestPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
@@ -43,10 +42,6 @@ export const viewport = { themeColor: '#0A0A0B' };
 export default function HomePage() {
   return (
     <main id="main">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLd(homepageGraphSchema())}
-      />
       <Hero />
       <Services />
 
