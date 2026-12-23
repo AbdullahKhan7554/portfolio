@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Reveal } from '@/components/ui/Reveal';
+import { Section } from '@/components/ui/Section';
 import { LeadMagnetForm } from '@/components/forms/LeadMagnetForm';
 import { buildMetadata } from '@/lib/seo';
 import { breadcrumbSchema, jsonLd } from '@/lib/schema';
@@ -8,7 +10,7 @@ import { breadcrumbSchema, jsonLd } from '@/lib/schema';
 export const metadata = buildMetadata({
   title: 'Free Website Audit',
   description:
-    'Get a free 5-point audit of your website — speed, SEO, mobile experience, and conversion potential, with specific fixes from Avenix Studio.',
+    'Get a free 5-point audit of your website from Avenix Studio in Lahore: speed, SEO, mobile experience and conversion potential, with specific fixes.',
   path: '/free-audit',
 });
 
@@ -18,6 +20,35 @@ const checks = [
   'Mobile experience',
   'Conversion & lead capture',
   'Trust & credibility signals',
+];
+
+/**
+ * What each of the five checks looks at. Descriptive only: no turnaround time,
+ * score, price or result is promised here because none has been supplied.
+ * TODO(owner): add the real delivery time (e.g. "within N working days") and a
+ * sample audit once one can be shared.
+ */
+const checkDetails = [
+  {
+    title: 'Performance & Core Web Vitals',
+    body: 'How fast the page loads and responds on a mid-range phone: Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift, plus the images, scripts and fonts that hold them back.',
+  },
+  {
+    title: 'Technical & on-page SEO',
+    body: 'Whether search engines can crawl and index the site, and whether titles, meta descriptions, headings, internal links and structured data tell them what each page is about.',
+  },
+  {
+    title: 'Mobile experience',
+    body: 'Layout, tap targets, readable text and navigation on a small screen, since most visitors in Pakistan arrive on a phone.',
+  },
+  {
+    title: 'Conversion & lead capture',
+    body: 'Whether a visitor can see what you offer and act on it in a few seconds: clear calls to action, a short form, and a WhatsApp or call option where it suits the business.',
+  },
+  {
+    title: 'Trust & credibility signals',
+    body: 'Real contact details, proof of past work, a clear about page and the small cues that make a stranger comfortable enquiring.',
+  },
 ];
 
 export default function FreeAuditPage() {
@@ -78,6 +109,81 @@ export default function FreeAuditPage() {
           </Reveal>
         </div>
       </section>
+
+      <Section
+        alt
+        eyebrow="What we look at"
+        title="Five checks, in plain language."
+        intro="The audit covers five areas and comes back with specific fixes, not a generic score."
+      >
+        <ol className="grid gap-8 md:grid-cols-2">
+          {checkDetails.map((c, i) => (
+            <li key={c.title} className="flex flex-col gap-2 border-t border-border-strong pt-4">
+              <span className="font-mono text-caption uppercase tracking-[0.14em] text-accent">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="font-display text-h4 text-text-strong">{c.title}</h3>
+              <p className="text-body text-muted">{c.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section
+        eyebrow="How it works"
+        title="Send your site, get a straight review."
+      >
+        <div className="max-w-3xl space-y-4 text-body text-muted">
+          <p>
+            Enter your email and website address in the form. We review the site against the five
+            checks above and send the audit to the email you give. It is free and there is no
+            obligation to hire us afterwards.
+          </p>
+          <p>
+            If the audit shows work worth doing, we can quote it as a fixed-scope project. If you
+            would rather fix it yourself, the review is yours to use. Want to understand the
+            reasoning first? Read why{' '}
+            <Link
+              href="/blog/why-your-business-website-needs-to-be-fast"
+              className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+            >
+              website speed matters for a business
+            </Link>
+            , or what to do about{' '}
+            <Link
+              href="/blog/impressions-but-no-clicks"
+              className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+            >
+              high impressions but no clicks in Search Console
+            </Link>
+            .
+          </p>
+          <p>
+            Looking for ongoing help instead? See our{' '}
+            <Link
+              href="/services/seo"
+              className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+            >
+              SEO services in Lahore
+            </Link>{' '}
+            and{' '}
+            <Link
+              href="/services/web-development"
+              className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+            >
+              web development
+            </Link>
+            , or{' '}
+            <Link
+              href="/contact"
+              className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+            >
+              contact us directly
+            </Link>
+            .
+          </p>
+        </div>
+      </Section>
     </main>
   );
 }

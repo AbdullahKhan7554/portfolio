@@ -9,7 +9,7 @@ import Link from 'next/link';
 export const metadata = buildMetadata({
   title: 'Work',
   description:
-    'Selected work by Avenix Studio — production websites for clinics, gyms, salons, and businesses, built on Next.js and engineered to convert.',
+    'Selected work by Avenix Studio in Lahore: production websites for clinics, gyms, salons and businesses, built on Next.js and engineered to convert.',
   path: '/work',
 });
 

@@ -7,6 +7,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Button } from '@/components/ui/Button';
 import { siteConfig } from '@/config/site';
 import { getServiceSummaries } from '@/data/servicePages';
+import { getIndexedCaseStudies } from '@/content/caseStudies';
 import { founderBio, founderFacts, founderProfiles } from '@/content/founder';
 import { buildMetadata } from '@/lib/seo';
 import {
@@ -21,7 +22,7 @@ const NAME = siteConfig.brand.founder;
 const STUDIO = siteConfig.brand.name;
 
 export const metadata = buildMetadata({
-  absoluteTitle: `${NAME} — ${FOUNDER_ROLE}, ${STUDIO}`,
+  absoluteTitle: `${NAME} — Full-Stack Developer, ${STUDIO}`,
   description: `${NAME}, founder of ${STUDIO} in Lahore, Pakistan: a full-stack developer building websites, web apps and AI automation with Next.js and React.`,
   path: '/founder',
 });
@@ -47,6 +48,7 @@ const crumbs = [
  */
 export default function FounderPage() {
   const services = getServiceSummaries();
+  const studies = getIndexedCaseStudies();
 
   return (
     <main id="main">
@@ -161,6 +163,61 @@ export default function FounderPage() {
             </div>
           </Reveal>
         </div>
+      </Section>
+
+      {/* Studio work, labelled as the studio's — NOT a claim about who built which
+          project. TODO(owner): add real founder facts to src/content/founder.js
+          (years of experience, roles on specific builds, talks, certifications)
+          and they will appear here and in the Person schema together. */}
+      <Section
+        alt
+        eyebrow="Studio work"
+        title={`Projects shipped by ${STUDIO}.`}
+        intro={`${NAME} leads ${STUDIO}. These are live builds from the studio, each with the problem, the solution and the stack.`}
+      >
+        <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          {studies.map((c) => (
+            <li key={c.slug}>
+              <Link
+                href={`/work/${c.slug}`}
+                className="group flex items-center justify-between gap-4 border-b border-border py-3 text-body text-text-strong"
+              >
+                <span>
+                  {c.title}
+                  <span className="ml-2 text-body-sm text-muted">{c.niche}</span>
+                </span>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-accent transition-transform duration-base ease-out-quad group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 max-w-3xl text-body text-muted">
+          Want to work with the studio? See{' '}
+          <Link
+            href="/services/web-development"
+            className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            web development
+          </Link>
+          ,{' '}
+          <Link
+            href="/services/ai-automation"
+            className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            AI automation
+          </Link>{' '}
+          or{' '}
+          <Link
+            href="/contact"
+            className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            get in touch
+          </Link>
+          .
+        </p>
       </Section>
     </main>
   );

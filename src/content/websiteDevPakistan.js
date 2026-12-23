@@ -16,7 +16,7 @@
  */
 
 export const wdpMeta = {
-  title: 'Website Development in Pakistan: Ultimate 2026 Guide',
+  title: 'Website Development in Pakistan: 2026 Guide',
   description:
     'The complete 2026 guide to website development in Pakistan — costs, types, process, and how to choose the right developer for clinics, gyms, law firms & more.',
   path: '/website-development-pakistan',
@@ -82,6 +82,16 @@ export const wdpBlocks = [
     type: 'tldr',
     text:
       'Website development in Pakistan in 2026 costs between PKR 20,000 and PKR 3,000,000+, depending on the type of site and who builds it. A simple landing page runs PKR 20,000–100,000, a professional business website PKR 80,000–300,000, an e-commerce store PKR 150,000–800,000, and a custom web application PKR 500,000 and up. Beyond the build, budget PKR 8,000–56,000 per year for a domain and hosting. The biggest factor in your result is not your budget. It is what you spend it on. A fast, mobile-first, SEO-ready website built around how customers actually buy, which in Pakistan usually means WhatsApp, outperforms a flashier and slower one every time.',
+  },
+  {
+    // Cannibalisation guard: this guide is the INFORMATIONAL page; the commercial
+    // query ("web development company Lahore / Pakistan") belongs to
+    // /services/web-development, so the guide points to it up front.
+    type: 'p-link',
+    before: 'Ready to hire rather than research? See our ',
+    href: '/services/web-development',
+    anchor: 'web development company in Lahore',
+    after: ' page for scope, process and what you own at handover.',
   },
 
   { type: 'h2', text: 'Executive Summary' },

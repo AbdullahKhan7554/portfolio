@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, ArrowRight, Check } from 'lucide-react';
 import { caseStudies, getCaseStudy, getIndexedCaseStudies } from '@/content/caseStudies';
 import { getServicePage } from '@/data/servicePages';
+import { processSteps } from '@/content/process';
 import { BrowserMock } from '@/components/ui/BrowserMock';
 import { Counter } from '@/components/ui/Counter';
 import { Tag, StatusBadge } from '@/components/ui/Badge';
@@ -51,6 +52,10 @@ function articleSchema(study) {
     description: study.summary,
     author: { '@type': 'Person', name: siteConfig.brand.founder },
     publisher: { '@type': 'Organization', name: siteConfig.brand.name },
+    // Absolute: schema.org consumers do not resolve site-relative paths.
+    image: study.image
+      ? `${siteConfig.url}${study.image.startsWith('/') ? '' : '/'}${study.image}`
+      : siteConfig.seo.ogImage.url,
     about: study.niche,
     // Full ISO date: when the page went live. `year` is when the project was
     // built, which is not the article's publication date.
@@ -171,6 +176,30 @@ export default async function CaseStudyPage({ params }) {
             </ul>
           </Reveal>
         </div>
+
+        {/* How the build was delivered. Reused from the studio-wide process
+            (src/content/process.js), so it states nothing project-specific that
+            is not already documented. TODO(owner): per-project facts (brief,
+            screenshots, launch date, client quote) belong on the entry in
+            src/content/caseStudies.js; none are invented here. */}
+        <Reveal className="mt-12">
+          <h2 className="font-display text-h3 text-text-strong">How we delivered it</h2>
+          <p className="measure mt-4 text-body text-muted">
+            Every Avenix Studio build, including {study.title}, runs through the same five steps,
+            with a fixed quote agreed before work begins.
+          </p>
+          <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {processSteps.map((step, i) => (
+              <li key={step.id} className="flex flex-col gap-2 border-t border-border-strong pt-4">
+                <span className="font-mono text-caption uppercase tracking-[0.14em] text-accent">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="font-display text-h4 text-text-strong">{step.title}</h3>
+                <p className="text-body-sm text-muted">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
 
         {/* Tech */}
         <Reveal className="mt-12">

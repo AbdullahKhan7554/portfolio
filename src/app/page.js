@@ -22,7 +22,7 @@ export const metadata = buildMetadata({
   path: '/',
   absoluteTitle: 'Web & App Development, SEO & Ads in Lahore | Avenix Studio',
   description:
-    'Avenix Studio is a web and app development, SEO, Meta ads and AI automation agency in Lahore. We build, rank and grow businesses online.',
+    'Avenix Studio is a web and app development, SEO, Meta ads and AI automation agency in Lahore. We build, rank and grow businesses online, with fixed quotes.',
 });
 
 /**

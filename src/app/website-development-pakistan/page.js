@@ -31,7 +31,6 @@ export const metadata = buildMetadata({
   path: wdpMeta.path,
   keywords: [
     'website development in Pakistan',
-    'website development company Pakistan',
     'web design Pakistan',
     'custom website development Pakistan',
     'website cost in Pakistan',

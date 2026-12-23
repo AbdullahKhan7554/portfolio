@@ -2204,6 +2204,7 @@ export const posts = [
       'do-you-need-an-ai-chatbot',
     ],
     title: 'AI Automation Services in Pakistan: What You Can Automate',
+    seoTitle: 'AI Automation Services in Pakistan | Avenix Studio',
     excerpt:
       'AI automation services in Pakistan explained: the six tasks businesses automate first, the tools behind them and how a project runs. See what you can automate.',
     category: 'AI Automation',
