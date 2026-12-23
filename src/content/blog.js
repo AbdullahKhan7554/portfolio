@@ -1993,6 +1993,7 @@ export const posts = [
     slug: 'impressions-but-no-clicks',
     related: ['local-seo-for-pakistani-businesses', 'free-audit'],
     title: 'High Impressions but No Clicks in Search Console?',
+    seoTitle: 'Impressions but No Clicks in Search Console? | Avenix Studio',
     excerpt:
       'High impressions but no clicks in Search Console? Learn whether you have a ranking problem or a title problem, how to tell them apart, and what to fix first.',
     category: 'SEO',
@@ -2204,6 +2205,7 @@ export const posts = [
       'do-you-need-an-ai-chatbot',
     ],
     title: 'AI Automation Services in Pakistan: What You Can Automate',
+    seoTitle: 'AI Automation Services in Pakistan | Avenix Studio',
     excerpt:
       'AI automation services in Pakistan explained: the six tasks businesses automate first, the tools behind them and how a project runs. See what you can automate.',
     category: 'AI Automation',

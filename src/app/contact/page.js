@@ -9,9 +9,9 @@ import { buildMetadata } from '@/lib/seo';
 import { breadcrumbSchema, contactPageSchema, jsonLd } from '@/lib/schema';
 
 export const metadata = buildMetadata({
-  title: 'Contact',
+  absoluteTitle: 'Contact Avenix Studio — Web & Software Agency in Lahore',
   description:
-    'Start a project with Avenix Studio. Get a fixed quote and a clear timeline — or reach Abdullah Khan directly on WhatsApp.',
+    'Start a project with Avenix Studio in Lahore. Get a fixed quote and a clear timeline, or reach Abdullah Khan directly on WhatsApp or by email.',
   path: '/contact',
 });
 

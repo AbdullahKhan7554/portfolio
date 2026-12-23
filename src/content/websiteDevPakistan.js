@@ -16,7 +16,7 @@
  */
 
 export const wdpMeta = {
-  title: 'Website Development in Pakistan: Ultimate 2026 Guide',
+  title: 'Website Development in Pakistan: 2026 Guide',
   description:
     'The complete 2026 guide to website development in Pakistan — costs, types, process, and how to choose the right developer for clinics, gyms, law firms & more.',
   path: '/website-development-pakistan',

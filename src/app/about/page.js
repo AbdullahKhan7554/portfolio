@@ -17,7 +17,7 @@ import { breadcrumbSchema, jsonLd } from '@/lib/schema';
  * nothing to anchor on.
  */
 export const metadata = buildMetadata({
-  absoluteTitle: 'About Avenix Studio — Software & AI Studio in Lahore, Pakistan',
+  absoluteTitle: 'About Avenix Studio — Software & AI Studio, Lahore',
   /*
    * GSC 90d: 216 impressions at position 6.19 for ONE click (0.46%), against
    * 11.44% on / at position 6.44. Ranking is not the problem; the snippet was a
@@ -29,7 +29,7 @@ export const metadata = buildMetadata({
    * — are retained; only the trailing service list is replaced.
    */
   description:
-    'Avenix Studio is a software house in Lahore building websites, mobile apps and AI automation for businesses since 2023.',
+    'Avenix Studio is a software house in Lahore building websites, mobile apps and AI automation for businesses since 2023. Meet the studio and how we work.',
   path: '/about',
 });
 

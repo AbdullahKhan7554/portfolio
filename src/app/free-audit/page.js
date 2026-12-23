@@ -8,7 +8,7 @@ import { breadcrumbSchema, jsonLd } from '@/lib/schema';
 export const metadata = buildMetadata({
   title: 'Free Website Audit',
   description:
-    'Get a free 5-point audit of your website — speed, SEO, mobile experience, and conversion potential, with specific fixes from Avenix Studio.',
+    'Get a free 5-point audit of your website from Avenix Studio in Lahore: speed, SEO, mobile experience and conversion potential, with specific fixes.',
   path: '/free-audit',
 });
 

@@ -21,7 +21,7 @@ const NAME = siteConfig.brand.founder;
 const STUDIO = siteConfig.brand.name;
 
 export const metadata = buildMetadata({
-  absoluteTitle: `${NAME} — ${FOUNDER_ROLE}, ${STUDIO}`,
+  absoluteTitle: `${NAME} — Full-Stack Developer, ${STUDIO}`,
   description: `${NAME}, founder of ${STUDIO} in Lahore, Pakistan: a full-stack developer building websites, web apps and AI automation with Next.js and React.`,
   path: '/founder',
 });

@@ -71,6 +71,9 @@ export const caseStudies = [
     publishedAt: '2026-06-28',
     /** Which /services/<slug> page this build belongs under. */
     service: 'seo',
+    seoTitle: 'Voila Skincare — Clinic Website Case Study',
+    seoDescription:
+      'A premium multi-page Next.js website for a luxury skincare clinic, with treatment pages, a bridal journey and the content depth local search needs.',
     title: 'Voila Luxury Skincare',
     client: 'Voila Luxury Skincare',
     type: 'skincare',
@@ -103,6 +106,9 @@ export const caseStudies = [
     publishedAt: '2026-06-28',
     /** Which /services/<slug> page this build belongs under. */
     service: 'web-development',
+    seoTitle: 'XTREME Fitness — Gym Website Case Study',
+    seoDescription:
+      'A conversion-focused gym website for XTREME Fitness, built on Next.js around membership tiers, lead capture and a persistent WhatsApp enquiry path.',
     title: 'XTREME Fitness',
     client: 'XTREME Fitness',
     type: 'fitness',
@@ -135,6 +141,9 @@ export const caseStudies = [
     publishedAt: '2026-06-28',
     /** Which /services/<slug> page this build belongs under. */
     service: 'web-development',
+    seoTitle: 'Builtu Gym — Live Gym Website Case Study',
+    seoDescription:
+      'A production gym website built by Avenix Studio on Next.js and running live on the client’s own custom domain with SSL. Proof of delivery, not a demo.',
     title: 'Builtu Gym',
     client: 'Builtu Gym',
     type: 'fitness',
@@ -233,7 +242,7 @@ export const caseStudies = [
     publishedAt: '2026-07-15',
     /** Which /services/<slug> page this build belongs under. */
     service: 'web-development',
-    seoTitle: 'Agriprom — Business Solutions Website Case Study',
+    seoTitle: 'Agriprom — Business Website Case Study',
     seoDescription:
       'How we built a fast, credible website for Agriprom, a business solutions company, to present its offering and generate enquiries — engineered on Next.js.',
     title: 'Agriprom',
@@ -265,7 +274,7 @@ export const caseStudies = [
     publishedAt: '2026-08-19',
     /** Which /services/<slug> page this build belongs under. */
     service: 'web-development',
-    seoTitle: 'Paper Boat — Video Production Company Website Case Study',
+    seoTitle: 'Paper Boat — Production Company Website',
     seoDescription:
       'A Next.js website for Paper Boat, a Lahore creative production house: ten services, a filterable video portfolio, client testimonials and a direct enquiry path.',
     title: 'Paper Boat',
