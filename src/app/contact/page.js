@@ -1,6 +1,11 @@
+import Link from 'next/link';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Reveal } from '@/components/ui/Reveal';
+import { Section } from '@/components/ui/Section';
+import { Accordion } from '@/components/ui/Accordion';
+import { engagementSteps } from '@/content/process';
+import { faqs } from '@/content/faqs';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { siteConfig, DISPLAY_EMAIL } from '@/config/site';
@@ -136,6 +141,70 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* Indexable body copy. Every line is reused from content that already
+          ships elsewhere (engagementSteps, faqs) so /contact says nothing the
+          rest of the site does not already stand behind. No FAQPage schema here:
+          the homepage already carries it for the same questions. */}
+      <Section
+        alt
+        eyebrow="What happens next"
+        title="From first message to a fixed quote."
+        intro="Whether you use the form or WhatsApp, the path is the same. We reply within 24 hours, and you get a scoped proposal before any work starts."
+      >
+        <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          {engagementSteps.map((step, i) => (
+            <li key={step.id} className="flex flex-col gap-2 border-t border-border-strong pt-4">
+              <span className="font-mono text-caption uppercase tracking-[0.14em] text-accent">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="font-display text-h4 text-text-strong">{step.title}</h3>
+              <p className="text-body-sm text-muted">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section
+        eyebrow="Before you write"
+        title="Questions we get asked first."
+        intro="Short answers on cost, timeline and how we work with you."
+      >
+        <div className="max-w-3xl">
+          <Accordion items={faqs.slice(0, 5)} defaultOpen={0} />
+        </div>
+        <p className="mt-8 max-w-3xl text-body text-muted">
+          Not ready to start a project? See{' '}
+          <Link
+            href="/services"
+            className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            what we build
+          </Link>
+          , browse{' '}
+          <Link
+            href="/work"
+            className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            our work
+          </Link>
+          , or request a{' '}
+          <Link
+            href="/free-audit"
+            className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            free 5-point website audit
+          </Link>
+          . Prefer to know who you are writing to? Meet{' '}
+          <Link
+            href="/founder"
+            className="text-text-strong underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            the founder
+          </Link>
+          .
+        </p>
+      </Section>
     </main>
   );
 }
