@@ -52,6 +52,10 @@ function articleSchema(study) {
     description: study.summary,
     author: { '@type': 'Person', name: siteConfig.brand.founder },
     publisher: { '@type': 'Organization', name: siteConfig.brand.name },
+    // Absolute: schema.org consumers do not resolve site-relative paths.
+    image: study.image
+      ? `${siteConfig.url}${study.image.startsWith('/') ? '' : '/'}${study.image}`
+      : siteConfig.seo.ogImage.url,
     about: study.niche,
     // Full ISO date: when the page went live. `year` is when the project was
     // built, which is not the article's publication date.

@@ -9,7 +9,7 @@ import { posts } from '@/content/blog';
  * which teaches them to ignore lastmod. Bump this when page content really
  * changes (or split it per route if pages start changing independently).
  */
-const STATIC_LAST_MODIFIED = '2026-11-24';
+const STATIC_LAST_MODIFIED = '2026-12-23';
 
 export default function sitemap() {
   const now = new Date();
