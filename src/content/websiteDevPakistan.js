@@ -22,7 +22,7 @@ export const wdpMeta = {
   path: '/website-development-pakistan',
   author: 'Abdullah Khan',
   datePublished: '2026-01-20',
-  dateModified: '2026-12-05',
+  dateModified: '2026-12-23',
   readingTime: '28 min read',
 };
 
@@ -38,7 +38,7 @@ export const wdpFaqs = [
   {
     question: 'How much does a website cost in Pakistan in 2026?',
     answer:
-      'A website in Pakistan costs from PKR 20,000 for a basic landing page to PKR 3,000,000+ for a custom web application. A professional business website typically costs PKR 80,000–300,000, and an e-commerce store PKR 150,000–800,000. Every serious developer should give you a fixed quote before starting.',
+      'A business (front-end) website in Pakistan costs PKR 30,000–100,000, an e-commerce website PKR 80,000–300,000, and a custom web app PKR 200,000–400,000. Every serious developer should give you a fixed quote before starting.',
   },
   {
     question: 'How long does it take to build a website?',
@@ -63,7 +63,7 @@ export const wdpFaqs = [
   {
     question: 'What ongoing costs should I expect?',
     answer:
-      'Budget roughly PKR 1,000–6,000/year for a domain, PKR 5,000–50,000/year for hosting, and optionally PKR 60,000–300,000/year for maintenance. Professional email and premium tools may add more.',
+      'Budget separately for a domain and hosting, which vary by provider, and optionally for maintenance, which is quoted per project. Professional email and premium tools may add more.',
   },
   {
     question: 'Should I use a .pk or .com domain?',
@@ -81,7 +81,7 @@ export const wdpBlocks = [
   {
     type: 'tldr',
     text:
-      'Website development in Pakistan in 2026 costs between PKR 20,000 and PKR 3,000,000+, depending on the type of site and who builds it. A simple landing page runs PKR 20,000–100,000, a professional business website PKR 80,000–300,000, an e-commerce store PKR 150,000–800,000, and a custom web application PKR 500,000 and up. Beyond the build, budget PKR 8,000–56,000 per year for a domain and hosting. The biggest factor in your result is not your budget. It is what you spend it on. A fast, mobile-first, SEO-ready website built around how customers actually buy, which in Pakistan usually means WhatsApp, outperforms a flashier and slower one every time.',
+      'Website development in Pakistan in 2026 depends on the type of site and who builds it. A business (front-end) website costs PKR 30,000–100,000, an e-commerce website PKR 80,000–300,000, and a custom web app PKR 200,000–400,000. Beyond the build, budget separately for a domain and hosting. The biggest factor in your result is not your budget. It is what you spend it on. A fast, mobile-first, SEO-ready website built around how customers actually buy, which in Pakistan usually means WhatsApp, outperforms a flashier and slower one every time.',
   },
   {
     // Cannibalisation guard: this guide is the INFORMATIONAL page; the commercial
@@ -206,22 +206,21 @@ export const wdpBlocks = [
   {
     type: 'p',
     text:
-      'In 2026, a website in Pakistan costs anywhere from PKR 20,000 for a basic landing page to PKR 3,000,000 or more for a custom web application. A professional business website, the kind most companies need, typically falls between PKR 80,000 and PKR 300,000. The wide range is real and reasonable: it reflects genuine differences in scope, quality, and who is doing the work.',
+      'In 2026, a business (front-end) website in Pakistan costs PKR 30,000–100,000, an e-commerce website PKR 80,000–300,000, and a custom web app PKR 200,000–400,000. The business website is the kind most companies need. The range is real and reasonable: it reflects genuine differences in scope, quality, and who is doing the work.',
   },
   {
     type: 'table',
     head: ['Website type', 'Price (PKR)', 'Price (USD)*'],
     rows: [
-      ['Landing page', '20,000 – 100,000', '$70 – $360'],
-      ['Business website', '80,000 – 300,000', '$290 – $1,080'],
-      ['E-commerce store', '150,000 – 800,000', '$540 – $2,900'],
-      ['Custom web app', '500,000 – 3,000,000+', '$1,800 – $10,000+'],
+      ['Business / front-end website', '30,000 – 100,000', '$110 – $360'],
+      ['E-commerce website', '80,000 – 300,000', '$290 – $1,070'],
+      ['Custom web app', '200,000 – 400,000', '$710 – $1,430'],
     ],
   },
   {
     type: 'p',
     text:
-      '*USD at an approximate 2026 rate of ~PKR 278/USD; rates fluctuate, so treat conversions as indicative. If a quote sits far below the bottom of a range, that is not a bargain. It is a signal that something on the "what is included" list is being left out.',
+      '*USD at an approximate 2026 rate of ~PKR 280/USD; rates fluctuate, so treat conversions as indicative. If a quote sits far below the bottom of a range, that is not a bargain. It is a signal that something on the "what is included" list is being left out.',
   },
   {
     type: 'p-link',
@@ -246,24 +245,24 @@ export const wdpBlocks = [
   {
     type: 'callout',
     text:
-      'Expert tip: Price should be your third question, never your first. Ask "what is included?" and "who actually does the work?" before "how much?" A PKR 250,000 website with design, content, SEO, and support is genuinely cheaper than a PKR 80,000 website you have to rebuild in a year.',
+      'Expert tip: Price should be your third question, never your first. Ask "what is included?" and "who actually does the work?" before "how much?" A website with design, content, SEO, and support included is genuinely cheaper than a cheaper one you have to rebuild in a year.',
   },
   { type: 'h3', text: 'Hidden & Ongoing Costs' },
   {
     type: 'table',
-    head: ['Ongoing cost', 'What it is', 'Typical annual cost (PKR)'],
+    head: ['Ongoing cost', 'What it is', 'Typical annual cost'],
     rows: [
-      ['Domain name', 'Your web address', '1,000 – 6,000'],
-      ['Web hosting', 'Where your site lives', '5,000 – 50,000'],
-      ['SSL certificate', 'Security (the padlock)', '0 – 3,000 (often free)'],
-      ['Maintenance', 'Updates, fixes, backups, security', '60,000 – 300,000'],
-      ['Professional email', 'you@yourbrand.com', '5,000 – 30,000'],
+      ['Domain name', 'Your web address', 'Varies by provider'],
+      ['Web hosting', 'Where your site lives', 'Varies by provider'],
+      ['SSL certificate', 'Security (the padlock)', 'Often free'],
+      ['Maintenance', 'Updates, fixes, backups, security', 'Quoted per project'],
+      ['Professional email', 'you@yourbrand.com', 'Varies by provider'],
     ],
   },
   {
     type: 'p',
     text:
-      'One thing worth knowing: cheap shared hosting (the basic cPanel kind) is frequently slow and insecure. Modern serverless hosting, the kind we use for fast custom sites, often costs less to run and delivers dramatically better speed, because you pay for the traffic you actually get instead of a fixed monthly slab. On domains, a .com costs roughly PKR 3,000–6,000 a year. A .pk or .com.pk (registered through PKNIC) is comparable and signals a clearly Pakistani business. Both work fine for SEO.',
+      'One thing worth knowing: cheap shared hosting (the basic cPanel kind) is frequently slow and insecure. Modern serverless hosting, the kind we use for fast custom sites, often costs less to run and delivers dramatically better speed, because you pay for the traffic you actually get instead of a fixed monthly slab. On domains, a .pk or .com.pk (registered through PKNIC) costs about the same as a .com and signals a clearly Pakistani business. Both work fine for SEO.',
   },
 
   { type: 'h2', text: 'Freelancer vs Agency vs Studio vs DIY' },
@@ -274,19 +273,19 @@ export const wdpBlocks = [
   },
   {
     type: 'table',
-    head: ['Option', 'Typical price', 'Best for', 'The catch'],
+    head: ['Option', 'Relative price', 'Best for', 'The catch'],
     rows: [
-      ['DIY builder (Wix/WordPress)', '0 – 50,000/yr', 'Hobby, testing an idea', 'Generic, slow, weak SEO, you do all the work'],
-      ['Freelancer (junior)', '25,000 – 120,000', 'Tightest budgets', 'Inconsistent quality, may disappear, little support'],
-      ['Freelancer (experienced)', '100,000 – 350,000', 'Good value, direct contact', 'One person, limited capacity, may lack design/SEO depth'],
-      ['Agency', '200,000 – 800,000', 'Bigger projects, full teams', 'Overhead, account managers, juniors often build it'],
-      ['Specialist studio', '150,000 – 700,000', 'Senior-led quality at fair cost', 'Not the cheapest, books up'],
+      ['DIY builder (Wix/WordPress)', 'Subscription fee', 'Hobby, testing an idea', 'Generic, slow, weak SEO, you do all the work'],
+      ['Freelancer (junior)', 'Lowest', 'Tightest budgets', 'Inconsistent quality, may disappear, little support'],
+      ['Freelancer (experienced)', 'Low to mid', 'Good value, direct contact', 'One person, limited capacity, may lack design/SEO depth'],
+      ['Agency', 'Highest', 'Bigger projects, full teams', 'Overhead, account managers, juniors often build it'],
+      ['Specialist studio', 'Quoted per project', 'Senior-led quality at fair cost', 'Not the cheapest, books up'],
     ],
   },
   {
     type: 'p',
     text:
-      'DIY is fine for a brand-new venture testing an idea with zero budget, but it stops being fine the moment your website needs to generate leads. Cheap freelancers are a gamble. The PKR 20,000 website I keep getting hired to replace almost always came from there. Agencies give you a team but you pay for overhead, and the senior who pitched you rarely builds your site. A specialist studio gives you senior-level quality and modern technology without the bloated overhead, with the person building your site as your direct point of contact. That is the value sweet spot for most serious businesses, and the lane Avenix Studio is built for.',
+      'DIY is fine for a brand-new venture testing an idea with zero budget, but it stops being fine the moment your website needs to generate leads. Cheap freelancers are a gamble. The rock-bottom-price website I keep getting hired to replace almost always came from there. Agencies give you a team but you pay for overhead, and the senior who pitched you rarely builds your site. A specialist studio gives you senior-level quality and modern technology without the bloated overhead, with the person building your site as your direct point of contact. That is the value sweet spot for most serious businesses, and the lane Avenix Studio is built for.',
   },
   {
     type: 'callout',
@@ -424,12 +423,12 @@ export const wdpBlocks = [
   {
     type: 'p',
     text:
-      'The most common website mistake in Pakistan is choosing the cheapest developer — because a website that does not load fast, rank, or convert has to be rebuilt, so you end up paying twice. A PKR 20,000 site that fails leads to a PKR 200,000 rebuild: total cost PKR 220,000 and a lost year. The "expensive" PKR 200,000 site, done properly the first time, was actually the cheap option.',
+      'The most common website mistake in Pakistan is choosing the cheapest developer — because a website that does not load fast, rank, or convert has to be rebuilt, so you end up paying twice. A rock-bottom-price site that fails leads to a full rebuild: you pay twice and lose a year. The properly built site, done right the first time, was actually the cheap option.',
   },
   {
     type: 'ul',
     items: [
-      '"I will do it in two days for PKR 15,000." That is a template with your logo dropped on top.',
+      '"I will do it in two days for a tiny fee." That is a template with your logo dropped on top.',
       'No discovery questions. If they do not ask about your business, they are not building for it.',
       'No mention of mobile, speed or SEO. These decide whether the site works at all.',
       '"You provide all the content" usually means the site launches with placeholder text still in it.',

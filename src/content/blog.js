@@ -2418,10 +2418,10 @@ export const posts = [
     title: 'Website Development Cost in Pakistan (2026 Prices)',
     seoTitle: 'Website Development Cost in Pakistan (2026 Prices)',
     excerpt:
-      'Website development cost in Pakistan in 2026: PKR price ranges by site type, yearly domain and hosting costs, and who to hire. See what your site should cost.',
+      'Website development cost in Pakistan in 2026: price ranges by site type, running costs, and who to hire. See what your site should cost.',
     category: 'Web Development',
     date: '2026-12-05',
-    updatedAt: '2026-12-08',
+    updatedAt: '2026-12-23',
     readingTime: '8 min read',
     service: 'web-development',
     // TODO(cover): no cover art yet. When one is added, its alt text must
@@ -2429,7 +2429,7 @@ export const posts = [
     content: [
       {
         type: 'p',
-        text: 'Website development cost in Pakistan in 2026 is typically PKR 80,000 to 300,000 for a professional business website, PKR 150,000 to 800,000 for an e-commerce store, and PKR 500,000 or more for a custom web application. Scope, design and features decide where in that range your project lands.',
+        text: 'Website development cost in Pakistan in 2026 is PKR 30,000 to 100,000 for a business (front-end) website, PKR 80,000 to 300,000 for an e-commerce website, and PKR 200,000 to 400,000 for a custom web app. Scope, design and features decide where in that range your project lands.',
       },
       {
         type: 'p',
@@ -2452,15 +2452,15 @@ export const posts = [
         caption: 'Typical website development cost in Pakistan, 2026',
         head: ['Website type', 'Typical price (PKR)', 'What you usually get'],
         rows: [
-          ['Basic business site', '80,000 – 300,000', 'Home, services, about and contact pages, mobile-first design, a contact form and WhatsApp button'],
-          ['Business site with CMS or admin panel', 'From PKR 120,000 (most projects PKR 120,000 – 250,000)', 'Everything in a basic site, plus a panel where your team edits pages, posts or listings without a developer'],
-          ['E-commerce store', '150,000 – 800,000', 'Product catalogue, cart, checkout, order management, payment and cash-on-delivery options'],
-          ['Custom web application', '500,000 – 3,000,000+', 'Logins, dashboards, bookings, portals or business logic built for one company'],
+          ['Business / front-end website', '30,000 – 100,000', 'Home, services, about and contact pages, mobile-first design, a contact form and WhatsApp button'],
+          ['Business site with CMS or admin panel', 'Quoted per project', 'Everything in a basic site, plus a panel where your team edits pages, posts or listings without a developer'],
+          ['E-commerce website', '80,000 – 300,000', 'Product catalogue, cart, checkout, order management, payment and cash-on-delivery options'],
+          ['Custom web app', '200,000 – 400,000', 'Logins, dashboards, bookings, portals or business logic built for one company'],
         ],
       },
       {
         type: 'p',
-        text: 'A single landing page for one campaign or one service can cost less, from around PKR 20,000 to 100,000. Treat a quote far below the bottom of a range with caution. It usually means something on the "what is included" list, such as design, content, SEO or support, has quietly been left out.',
+        text: 'Treat a quote far below the bottom of a range with caution. It usually means something on the "what is included" list, such as design, content, SEO or support, has quietly been left out.',
       },
       { type: 'h2', text: 'What changes website development cost in Pakistan' },
       {
@@ -2517,25 +2517,25 @@ export const posts = [
       {
         type: 'table',
         caption: 'Yearly website running costs in Pakistan',
-        head: ['Cost', 'What it is', 'Typical yearly cost (PKR)'],
+        head: ['Cost', 'What it is', 'Typical yearly cost'],
         rows: [
-          ['Domain name', 'Your web address, such as .com or .pk', '1,000 – 6,000'],
-          ['Hosting', 'Where the website lives', '5,000 – 50,000'],
-          ['SSL certificate', 'The padlock and https', '0 – 3,000 (often free)'],
-          ['Maintenance', 'Updates, fixes, backups and security', '60,000 – 300,000'],
-          ['Professional email', 'you@yourbusiness.com', '5,000 – 30,000'],
+          ['Domain name', 'Your web address, such as .com or .pk', 'Varies by provider'],
+          ['Hosting', 'Where the website lives', 'Varies by provider'],
+          ['SSL certificate', 'The padlock and https', 'Often free'],
+          ['Maintenance', 'Updates, fixes, backups and security', 'Quoted per project'],
+          ['Professional email', 'you@yourbusiness.com', 'Varies by provider'],
         ],
       },
       {
         type: 'p',
-        text: 'Domain and hosting together usually come to PKR 8,000 to 56,000 a year. Maintenance is optional, but a site that nobody updates slowly becomes slow and insecure. Make sure the domain and hosting accounts are registered in your name, not the developer’s.',
+        text: 'Domain and hosting are yearly costs that vary by provider. Maintenance is optional, but a site that nobody updates slowly becomes slow and insecure. Make sure the domain and hosting accounts are registered in your name, not the developer’s.',
       },
       {
         type: 'p-link',
-        before: 'A .com costs roughly PKR 3,000 to 6,000 a year. A .pk or .com.pk is registered through ',
+        before: 'A .pk or .com.pk is registered through ',
         href: 'https://pknic.net.pk',
         anchor: 'PKNIC, the official .pk domain registry',
-        after: ', costs about the same, and signals a clearly Pakistani business. Both work fine for SEO.',
+        after: ', costs about the same as a .com, and signals a clearly Pakistani business. Both work fine for SEO.',
       },
       { type: 'h2', text: 'Freelancer vs software house vs agency' },
       {
@@ -2545,12 +2545,12 @@ export const posts = [
       { type: 'h3', text: 'Freelancer' },
       {
         type: 'p',
-        text: 'A junior freelancer typically charges PKR 25,000 to 120,000, and an experienced one PKR 100,000 to 350,000. You get direct contact and a lower price. The risk is that one person handles design, code, SEO and support, and if they get busy or move on, your site has no one behind it.',
+        text: 'A freelancer usually quotes lower than a team. You get direct contact and a lower price. The risk is that one person handles design, code, SEO and support, and if they get busy or move on, your site has no one behind it.',
       },
       { type: 'h3', text: 'Software house' },
       {
         type: 'p',
-        text: 'A software house has developers, designers and project managers, so it can take on larger builds and web applications and keep supporting them. Prices vary widely with team size. Established software houses in Lahore usually quote 30–60% more than solo freelancers for the same scope, because the price includes a project manager, QA and ongoing support. Check who will actually build your project, and whether you will deal with that person or only with a sales contact.',
+        text: 'A software house has developers, designers and project managers, so it can take on larger builds and web applications and keep supporting them. Prices vary widely with team size, because the price includes a project manager, QA and ongoing support. Check who will actually build your project, and whether you will deal with that person or only with a sales contact.',
       },
       {
         type: 'p-link',
@@ -2562,7 +2562,7 @@ export const posts = [
       { type: 'h3', text: 'Agency' },
       {
         type: 'p',
-        text: 'A full agency typically charges PKR 200,000 to 800,000 for a website. You get a complete team covering strategy, design, development and often marketing. Part of the price pays for overhead, so ask who does the hands-on work and how much senior attention your project will get.',
+        text: 'A full agency usually quotes the highest of the three. You get a complete team covering strategy, design, development and often marketing. Part of the price pays for overhead, so ask who does the hands-on work and how much senior attention your project will get.',
       },
       { type: 'h2', text: 'How to get an accurate website development quote in Pakistan' },
       {
@@ -2604,7 +2604,7 @@ export const posts = [
       {
         question: 'How much does a website cost in Pakistan in 2026?',
         answer:
-          'A professional business website in Pakistan usually costs PKR 80,000 to 300,000. An e-commerce store is typically PKR 150,000 to 800,000, and a custom web application starts around PKR 500,000. A simple landing page can cost from PKR 20,000 to 100,000. Your final price depends on pages, design, features and who builds it.',
+          'A business (front-end) website in Pakistan costs PKR 30,000 to 100,000, an e-commerce website PKR 80,000 to 300,000, and a custom web app PKR 200,000 to 400,000. Your final price depends on pages, design, features and who builds it.',
       },
       {
         question: 'Why does website development cost in Pakistan vary so much?',
@@ -2614,12 +2614,12 @@ export const posts = [
       {
         question: 'What yearly costs come after a website is built?',
         answer:
-          'Expect a domain at PKR 1,000 to 6,000 a year and hosting at PKR 5,000 to 50,000. An SSL certificate is often free. Maintenance, covering updates, backups and security, typically runs PKR 60,000 to 300,000 a year, and professional email adds PKR 5,000 to 30,000. Get these costs in writing upfront.',
+          'Expect a yearly domain and hosting cost that varies by provider. An SSL certificate is often free. Maintenance, covering updates, backups and security, is quoted per project, and professional email is extra. Get these costs in writing upfront.',
       },
       {
         question: 'Is a freelancer cheaper than a software house or agency?',
         answer:
-          'Usually, yes. A junior freelancer typically charges PKR 25,000 to 120,000 and an experienced one PKR 100,000 to 350,000, while agencies often charge PKR 200,000 to 800,000. The lower price comes with more risk, because one person handles everything. For a site that brings in leads, reliability and support matter as much as price.',
+          'Usually, yes. A freelancer typically quotes lower than a software house, and an agency usually quotes the highest. The lower price comes with more risk, because one person handles everything. For a site that brings in leads, reliability and support matter as much as price.',
       },
       {
         question: 'Can I get a fixed price for website development in Pakistan?',
